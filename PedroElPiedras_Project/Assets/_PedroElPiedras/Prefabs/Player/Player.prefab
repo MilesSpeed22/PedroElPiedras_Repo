@@ -45677,6 +45677,7 @@ GameObject:
   - component: {fileID: 7297821342751071058}
   - component: {fileID: 1991564460929422540}
   - component: {fileID: 8222342044249214309}
+  - component: {fileID: 3196611812961156574}
   m_Layer: 0
   m_Name: PlayerModel
   m_TagString: Untagged
@@ -45741,6 +45742,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootsteps
   rightFootParticles: {fileID: 121832255575131485}
+--- !u!114 &3196611812961156574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4356379041099224860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255d95954d622524b8ec303b5ae2ed8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlopeRotation
+  player: {fileID: 2689209326486801076}
+  slopeRotationSpeed: 10
+  rayDistance: 1.5
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  sphereRadius: 0.2
 --- !u!1 &4427919858168900611
 GameObject:
   m_ObjectHideFlags: 0
