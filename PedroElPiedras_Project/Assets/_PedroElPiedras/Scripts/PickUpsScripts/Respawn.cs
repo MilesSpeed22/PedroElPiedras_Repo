@@ -20,7 +20,7 @@ public class Respawn : MonoBehaviour
     private void OnAwake()
     {
         rend.material = baseMat;
-        emColor = new Color(191f / 255f, 168f / 255f, 66f / 255f, 1f);
+        emColor = emissiveMat.color;
         anim = GetComponent<Animator>();
         blackColor = Color.black;
     }
@@ -32,7 +32,7 @@ public class Respawn : MonoBehaviour
             playerController = other.GetComponent<PlayerController>();
             playerController.respawnNum = numRespawn;
             
-            LerpEmissionColor();
+            StartCoroutine(LerpEmissionColor());
 
             anim.SetBool("Activate", true);
         }
@@ -48,21 +48,45 @@ public class Respawn : MonoBehaviour
     IEnumerator LerpApagado()
     {
         apagado = true;
-        rend.material.SetColor("_EmissionColor", Color.Lerp(emColor, blackColor, lerpTime));
-        yield return new WaitForSeconds(lerpTime);
+
+        float elapsedTime = 0f;
+
+        while (elapsedTime < lerpTime)
+        {
+            float t = elapsedTime / lerpTime;
+
+            Color currentColor = Color.Lerp(emColor, blackColor, t);
+
+            rend.material.SetColor("_EmissionColor", currentColor);
+
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        rend.material.SetColor("_EmissionColor", blackColor);
         rend.material = baseMat;
 
     }
 
-    private void LerpEmissionColor()
+
+    IEnumerator LerpEmissionColor()
     {
         rend.material = emissiveMat;
 
+        float elapsedTime = 0f;
 
+        while (elapsedTime < lerpTime)
+        {
+            float t = elapsedTime / lerpTime;
 
-        rend.material.SetColor("_EmissionColor", blackColor);
-        Debug.Log("Negros");
-        rend.material.SetColor("_EmissionColor", Color.Lerp(blackColor, emColor,lerpTime));
-        apagado = false;
+            Color currentColor = Color.Lerp(blackColor, emColor, t);
+
+            rend.material.SetColor("_EmissionColor", emColor);
+
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
     }
+
 }
