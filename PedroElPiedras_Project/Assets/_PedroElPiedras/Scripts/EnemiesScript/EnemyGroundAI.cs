@@ -6,13 +6,19 @@ public class EnemyGroundAI : MonoBehaviour
 {
     public NavMeshAgent agent;
     public Animator anim;
+    Rigidbody rb;
     private Transform player;
     private bool follow = false;
-    bool canAttack;
+ 
+    public GameObject attackCol;
+
+    public Transform spawnEnemy;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -21,16 +27,22 @@ public class EnemyGroundAI : MonoBehaviour
         if (follow)
         {
             agent.SetDestination(player.position);
+            anim.SetBool("Walk", true);
+          
+        }
+        else
+        {
+            agent.SetDestination(spawnEnemy.position);
+           
         }
         
     }
-
-    private void OnTriggerEnter(Collider other)
+ 
+    private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             follow = true;
-            Attack();
         }
     }
 
@@ -40,27 +52,36 @@ public class EnemyGroundAI : MonoBehaviour
         {
             follow = false;
             agent.ResetPath();
+           
+            rb.linearVelocity = Vector3.zero;
         }
     }
 
     public void Attack()
-    {
-      
-        
-        anim.SetBool("Attack", true);
-        StartCoroutine(IDLE());
-       
+    { 
+            agent.speed = 70f;
     }
 
-    IEnumerator IDLE()
+    public void ResetAttack()
     {
-        yield return new WaitForSeconds(1);
-        anim.SetBool("Attack", false);
+
+        agent.speed = 18f;
+        agent.ResetPath();
+
+    }
+
+    public void Walk()
+    {
+        
+        StartCoroutine(CanAttackCC());
+        
     }
     IEnumerator CanAttackCC()
     {
-        canAttack = true;
-        yield return new WaitForSeconds(1);
-        canAttack = false;
+        yield return new WaitForSeconds(2f);
+        anim.SetBool("Walk", false);
+        anim.SetTrigger("Attack");
     }
+
+   
 }
