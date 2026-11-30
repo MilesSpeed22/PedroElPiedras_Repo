@@ -34,6 +34,7 @@ public class MovimientoLerp : MonoBehaviour
     [SerializeField] float orbActivatedSize;
     float initialOrbSize;
     [SerializeField] PlatformManager platformManager;
+    [SerializeField] float tiempoOrbe;
 
 
     // Impide reutilizar esta plataforma.
@@ -43,6 +44,8 @@ public class MovimientoLerp : MonoBehaviour
 
     private void Start()
     {
+        tiempoOrbe = duracion * 2 + tiempoEspera;
+
         rotacionInicial = transform.rotation;
 
         temblor = GetComponentsInChildren<TemblorPlataforma>();
@@ -92,7 +95,9 @@ public class MovimientoLerp : MonoBehaviour
         {
             initialOrbSize = orb.GetFloat("Size");
             orb.SetFloat("Size", orbActivatedSize);
+           
         }
+        StartCoroutine(TiempoOrbe());
 
         rotacionInicial = transform.rotation;
 
@@ -130,18 +135,22 @@ public class MovimientoLerp : MonoBehaviour
             )
         );
 
-        if (orb != null)
-        {
-            orb.SetFloat("Size", initialOrbSize);
-        }
-        orb = null;
-
-        // La plataforma ya ha regresado: puede activarse otra vez.
         yaActivada = false;
         canMove = true;
 
     }
 
+    IEnumerator TiempoOrbe()
+    {
+        yield return new WaitForSeconds(tiempoOrbe);
+        if (orb != null)
+        {
+            orb.SetFloat("Size", initialOrbSize);
+        }
+        orb = null;
+     
+
+    }
     private IEnumerator MoverEntrePuntos(
         Vector3 A,
         Vector3 B,
