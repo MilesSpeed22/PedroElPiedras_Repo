@@ -12,7 +12,7 @@ public class Respawn : MonoBehaviour
     [SerializeField] Material emissiveMat;
     [SerializeField] Material baseMat;
     Color emColor;
-    Animator anim;
+    public Animator anim;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void OnAwake()
@@ -31,6 +31,8 @@ public class Respawn : MonoBehaviour
             //mat.EnableKeyword("_EMISSION");
             
             LerpEmissionColor();
+
+            anim.SetBool("Activate", true);
         }
     }
     
