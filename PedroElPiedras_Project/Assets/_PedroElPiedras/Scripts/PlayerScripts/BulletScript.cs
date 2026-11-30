@@ -19,11 +19,13 @@ public class BulletScript : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, playerController.enemyTarget.transform.position, speed * Time.deltaTime);
     }
 
-    private void OnTriggerEnter(Collider other)
+  
+
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.CompareTag("Enemy"))
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-          Destroy(gameObject);
+            Destroy(gameObject);
         }
     }
 }

@@ -9,12 +9,11 @@ public class EnemyGroundAI : MonoBehaviour
     Rigidbody rb;
     private Transform player;
     private bool follow = false;
-    bool canAttack;
+ 
     public GameObject attackCol;
-    public float dashForce = 30f;
-    public float dashDistance = 10f;
-    private Vector3 startPosition;
-    private bool isDashing;
+
+    public Transform spawnEnemy;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,25 +28,19 @@ public class EnemyGroundAI : MonoBehaviour
         {
             agent.SetDestination(player.position);
             anim.SetBool("Walk", true);
+          
+        }
+        else
+        {
+            agent.SetDestination(spawnEnemy.position);
+           
         }
         
     }
-    private void FixedUpdate()
-    {
-        if (isDashing)
-        {
-            float distance = Vector3.Distance(startPosition, rb.position);
-
-            if (distance >= dashDistance)
-            {
-                rb.linearVelocity = Vector3.zero;
-                isDashing = false;
-            }
-        }
-    }
+ 
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player") && !isDashing)
+        if (other.CompareTag("Player"))
         {
             follow = true;
         }
@@ -59,37 +52,29 @@ public class EnemyGroundAI : MonoBehaviour
         {
             follow = false;
             agent.ResetPath();
+           
+            rb.linearVelocity = Vector3.zero;
         }
     }
 
     public void Attack()
-    {
-        if (isDashing) return;
-
-        follow = false;
-        attackCol.SetActive(true);
-        isDashing = true;
-       
-
-        //guardar la direccion hacia la que mira
-        Vector3 direction = transform.forward;
-        //desactivar navmesh
-        agent.enabled = false;
-        rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
-
-        startPosition = rb.position;
-        
-        rb.AddForce(transform.forward * dashForce, ForceMode.VelocityChange);
-  
+    { 
+            agent.speed = 70f;
     }
 
     public void ResetAttack()
     {
-        rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
-        agent.enabled = true;
-        agent.Warp(transform.position);
+
+        agent.speed = 18f;
         agent.ResetPath();
-        attackCol.SetActive(false);
+
+    }
+
+    public void Walk()
+    {
+        
+        StartCoroutine(CanAttackCC());
+        
     }
     IEnumerator CanAttackCC()
     {
@@ -97,4 +82,6 @@ public class EnemyGroundAI : MonoBehaviour
         anim.SetBool("Walk", false);
         anim.SetTrigger("Attack");
     }
+
+   
 }
