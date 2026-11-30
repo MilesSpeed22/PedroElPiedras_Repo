@@ -18,11 +18,9 @@ public class EnemyVidas : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public void Damage()
     {
-        if (collision.gameObject.CompareTag("Bullet"))
-        {
-            vidas--;
-        }
+        vidas--;
     }
+    
 }

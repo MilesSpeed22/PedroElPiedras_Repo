@@ -9,10 +9,15 @@ public class EnemyGroundAI : MonoBehaviour
     Rigidbody rb;
     private Transform player;
     private bool follow = false;
+    private bool attack = false;
  
+
+
     public GameObject attackCol;
 
     public Transform spawnEnemy;
+
+    public GameObject target2;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,14 +31,22 @@ public class EnemyGroundAI : MonoBehaviour
     {
         if (follow)
         {
-            agent.SetDestination(player.position);
+            if (!attack)
+            {
+                
+                agent.SetDestination(player.position);
+            }
+            else
+            {
+                agent.SetDestination(target2.transform.position);
+            }
+            
             anim.SetBool("Walk", true);
           
         }
-        else
+        else 
         {
             agent.SetDestination(spawnEnemy.position);
-           
         }
         
     }
@@ -59,12 +72,13 @@ public class EnemyGroundAI : MonoBehaviour
 
     public void Attack()
     { 
-            agent.speed = 30f;
+        attack = true;
+        agent.speed = 50f;
     }
 
     public void ResetAttack()
     {
-
+        attack = false;
         agent.speed = 5f;
         agent.ResetPath();
 
@@ -78,7 +92,7 @@ public class EnemyGroundAI : MonoBehaviour
     }
     IEnumerator CanAttackCC()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(5f);
         anim.SetBool("Walk", false);
         anim.SetTrigger("Attack");
     }
