@@ -73,13 +73,13 @@ public class EnemyGroundAI : MonoBehaviour
     public void Attack()
     { 
         attack = true;
-        agent.speed = 50f;
+        agent.speed = 90f;
     }
 
     public void ResetAttack()
     {
         attack = false;
-        agent.speed = 5f;
+        agent.speed = 10f;
         agent.ResetPath();
 
     }

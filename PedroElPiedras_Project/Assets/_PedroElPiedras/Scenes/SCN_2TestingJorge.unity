@@ -1398,7 +1398,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 167037640138732720, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: vidas
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 188089687282460760, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_Layer
@@ -1410,7 +1410,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1175541090553173650, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_Speed
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1175541090553173650, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_Acceleration
@@ -1462,7 +1462,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4164761397985906527, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_Constraints
-      value: 126
+      value: 78
       objectReference: {fileID: 0}
     - target: {fileID: 4164761397985906527, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_Interpolate
@@ -1512,6 +1512,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1443700302}
+    - target: {fileID: 9078689286895469126, guid: 8948adc4582023542875c169df4050da, type: 3}
+      propertyPath: fuerzaEmpuje
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 9078689286895469126, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: playerController
       value: 
