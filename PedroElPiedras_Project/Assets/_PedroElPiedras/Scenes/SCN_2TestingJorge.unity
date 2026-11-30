@@ -249,6 +249,7 @@ MonoBehaviour:
   platformNum: 0
   platPosformNum: 0
   numInstanRef: 0
+  orbeReferencia: {fileID: 0}
 --- !u!4 &176284925
 Transform:
   m_ObjectHideFlags: 0
@@ -1406,11 +1407,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1175541090553173650, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_Speed
-      value: 18
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1175541090553173650, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_Acceleration
-      value: 100
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 1951587671738631663, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
@@ -2142,6 +2143,8 @@ MonoBehaviour:
   manager: {fileID: 1045014902}
   canMove: 1
   audioManager: {fileID: 2095192449}
+  orbActivatedSize: 0
+  platformManager: {fileID: 0}
   yaActivada: 0
 --- !u!65 &2095192447
 BoxCollider:
