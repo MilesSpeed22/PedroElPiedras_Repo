@@ -2527,6 +2527,10 @@ PrefabInstance:
       propertyPath: refRespawn
       value: 
       objectReference: {fileID: 367949564}
+    - target: {fileID: 6939595410162186700, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
+      propertyPath: playerController
+      value: 
+      objectReference: {fileID: 1040158768}
     - target: {fileID: 9006266539489667223, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
       propertyPath: m_Name
       value: Respawn00

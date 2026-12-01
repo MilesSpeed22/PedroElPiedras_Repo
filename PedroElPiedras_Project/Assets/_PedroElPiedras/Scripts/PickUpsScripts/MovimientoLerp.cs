@@ -31,7 +31,7 @@ public class MovimientoLerp : MonoBehaviour
 
     [Header("OrbeReferencia")]
     VisualEffect orb;
-    [SerializeField] float orbActivatedSize;
+    [SerializeField] float orbActivatedSize = 0.5f;
     float initialOrbSize;
     [SerializeField] PlatformManager platformManager;
     [SerializeField] float tiempoOrbe;
