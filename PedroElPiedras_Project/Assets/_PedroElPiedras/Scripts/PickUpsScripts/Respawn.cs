@@ -15,15 +15,18 @@ public class Respawn : MonoBehaviour
     PlayerController playerController;
     bool apagado;
     Color blackColor;
+    Color currentColor;
+    [SerializeField] bool isLerping;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    private void OnAwake()
+    private void Awake()
     {
         rend.material = baseMat;
-        emColor = emissiveMat.color;
-        anim = GetComponent<Animator>();
+        emColor = emissiveMat.GetColor("_EmissionColor");
+        
         blackColor = Color.black;
     }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -32,7 +35,10 @@ public class Respawn : MonoBehaviour
             playerController = other.GetComponent<PlayerController>();
             playerController.respawnNum = numRespawn;
             
-            StartCoroutine(LerpEmissionColor());
+            if (apagado)
+            {
+                StartCoroutine(LerpEmissionColor());
+            }
 
             anim.SetBool("Activate", true);
         }
@@ -42,6 +48,15 @@ public class Respawn : MonoBehaviour
         if (playerController.respawnNum != numRespawn && !apagado)
         {
             StartCoroutine(LerpApagado());
+        }
+
+        if (isLerping) 
+        {
+            rend.material.SetColor("_EmissionColor", currentColor);
+        }
+        if (apagado)
+        {
+            anim.SetBool("Activate", false);
         }
     }
 
@@ -54,23 +69,26 @@ public class Respawn : MonoBehaviour
         while (elapsedTime < lerpTime)
         {
             float t = elapsedTime / lerpTime;
+            isLerping = true;
+           
+            currentColor = Color.Lerp(emColor, blackColor, t);
 
-            Color currentColor = Color.Lerp(emColor, blackColor, t);
-
-            rend.material.SetColor("_EmissionColor", currentColor);
+            //rend.material.SetColor("_EmissionColor", currentColor);
 
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-
+        isLerping = false;
         rend.material.SetColor("_EmissionColor", blackColor);
         rend.material = baseMat;
+
 
     }
 
 
     IEnumerator LerpEmissionColor()
     {
+        apagado = false;
         rend.material = emissiveMat;
 
         float elapsedTime = 0f;
@@ -78,14 +96,15 @@ public class Respawn : MonoBehaviour
         while (elapsedTime < lerpTime)
         {
             float t = elapsedTime / lerpTime;
+            isLerping = true;
+            currentColor = Color.Lerp(blackColor, emColor, t);
 
-            Color currentColor = Color.Lerp(blackColor, emColor, t);
-
-            rend.material.SetColor("_EmissionColor", emColor);
+            //rend.material.SetColor("_EmissionColor", currentColor);
 
             elapsedTime += Time.deltaTime;
             yield return null;
         }
+        isLerping = false;
 
     }
 
