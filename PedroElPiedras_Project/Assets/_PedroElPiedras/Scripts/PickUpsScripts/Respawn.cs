@@ -13,7 +13,7 @@ public class Respawn : MonoBehaviour
     [SerializeField] Material baseMat;
     Color emColor;
     public Animator anim;
-    PlayerController playerController;
+    [SerializeField] PlayerController playerController;
     bool apagado;
     Color blackColor;
     Color currentColor;
@@ -25,7 +25,6 @@ public class Respawn : MonoBehaviour
     {
         rend.material = baseMat;
         emColor = emissiveMat.GetColor("_EmissionColor");
-        
         blackColor = Color.black;
     }
 
@@ -34,16 +33,20 @@ public class Respawn : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             //other.GetComponent<PlayerController>().respawnNum = numRespawn;
-            playerController = other.GetComponent<PlayerController>();
-            playerController.respawnNum = numRespawn;
+            //playerController = other.GetComponent<PlayerController>();
+            if (playerController.respawnNum != numRespawn)
+            {
+                playerController.respawnNum = numRespawn;
+            }
             
             if (apagado)
             {
+                actEffect.Play();
                 StartCoroutine(LerpEmissionColor());
             }
 
             anim.SetBool("Activate", true);
-            actEffect.Play();
+          
         }
     }
     private void Update()

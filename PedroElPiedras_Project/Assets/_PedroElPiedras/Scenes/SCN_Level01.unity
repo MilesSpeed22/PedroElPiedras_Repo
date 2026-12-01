@@ -373,11 +373,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &23011432 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 8846736568428263785}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &25852237
 GameObject:
   m_ObjectHideFlags: 0
@@ -1149,6 +1144,10 @@ PrefabInstance:
       propertyPath: refRespawn
       value: 
       objectReference: {fileID: 105389296}
+    - target: {fileID: 6939595410162186700, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
+      propertyPath: playerController
+      value: 
+      objectReference: {fileID: 923850206122217133}
     - target: {fileID: 7660296216406677211, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
       propertyPath: m_Size.x
       value: 5.499962
@@ -1283,11 +1282,6 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6523949232250040313, guid: 510b0750bd4dfd34e82ffbc17af7da79, type: 3}
   m_PrefabInstance: {fileID: 7591297930517936956}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &125078256 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 9012998293629591884}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &125691129 stripped
 Transform:
@@ -1613,11 +1607,6 @@ ReflectionProbe:
   m_UseOcclusionCulling: 1
   m_Importance: 1
   m_CustomBakedTexture: {fileID: 0}
---- !u!1 &241951139 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 2149137023302140028}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &250113201
 GameObject:
   m_ObjectHideFlags: 0
@@ -2625,6 +2614,10 @@ PrefabInstance:
       propertyPath: refRespawn
       value: 
       objectReference: {fileID: 383316802}
+    - target: {fileID: 6939595410162186700, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
+      propertyPath: playerController
+      value: 
+      objectReference: {fileID: 923850206122217133}
     - target: {fileID: 7323793788975417830, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.04
@@ -3073,11 +3066,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 253.41623, y: 14.318462, z: 227.29141}
   m_Center: {x: -180.41554, y: -7.659231, z: 127.13371}
---- !u!1 &426929876 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 8400517722627208130}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &432640830
 GameObject:
   m_ObjectHideFlags: 0
@@ -8898,11 +8886,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &1231299032 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 6197632009342683355}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1249109338 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8097164257791726852, guid: f64720ac0c8a6f045ad3ceb35d26fac6, type: 3}
@@ -8969,14 +8952,14 @@ MonoBehaviour:
   platPosformNum: 0
   canInvoke: 0
   instanRef:
-  - {fileID: 23011432}
-  - {fileID: 1853374253}
-  - {fileID: 426929876}
-  - {fileID: 125078256}
-  - {fileID: 1231299032}
-  - {fileID: 1342878906}
-  - {fileID: 1287206871}
-  - {fileID: 241951139}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   numInstanRef: 0
   audioManager: {fileID: 1185361067}
 --- !u!4 &1269913973
@@ -9352,11 +9335,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &1287206871 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 6527574059571030353}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1289215674 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: af09306ea577e9c4a94a8ef315881b33, type: 3}
@@ -9557,11 +9535,6 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3328827634071445073, guid: ea51e7981112a2645bef2295325b9aa7, type: 3}
   m_PrefabInstance: {fileID: 2418059629020707699}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1342878906 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 3328747240143270406}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1354106600
 PrefabInstance:
@@ -12100,6 +12073,10 @@ PrefabInstance:
       propertyPath: refRespawn
       value: 
       objectReference: {fileID: 1742936973}
+    - target: {fileID: 6939595410162186700, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
+      propertyPath: playerController
+      value: 
+      objectReference: {fileID: 923850206122217133}
     - target: {fileID: 7660296216406677211, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
       propertyPath: m_Size.y
       value: 2.0061226
@@ -12492,6 +12469,10 @@ PrefabInstance:
       propertyPath: refRespawn
       value: 
       objectReference: {fileID: 1821134089}
+    - target: {fileID: 6939595410162186700, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
+      propertyPath: playerController
+      value: 
+      objectReference: {fileID: 923850206122217133}
     - target: {fileID: 7660296216406677211, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
       propertyPath: m_Size.y
       value: 2.0061226
@@ -12624,11 +12605,6 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3328827634071445073, guid: ea51e7981112a2645bef2295325b9aa7, type: 3}
   m_PrefabInstance: {fileID: 5717779556640500835}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1853374253 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8821066676750570121, guid: 2f474d7babe286541b026bea097667db, type: 3}
-  m_PrefabInstance: {fileID: 7026242129697261822}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1872129961
 GameObject:
@@ -13704,6 +13680,10 @@ PrefabInstance:
       propertyPath: refRespawn
       value: 
       objectReference: {fileID: 1929716547}
+    - target: {fileID: 6939595410162186700, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
+      propertyPath: playerController
+      value: 
+      objectReference: {fileID: 923850206122217133}
     - target: {fileID: 7660296216406677211, guid: faf0f1c6c4a170e47891bf31e632b5f0, type: 3}
       propertyPath: m_Size.y
       value: 2.0061226
@@ -17661,6 +17641,7 @@ MonoBehaviour:
   audioManager: {fileID: 7007915820466526012}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!1001 &1186039944339361444
 PrefabInstance:
@@ -18215,6 +18196,7 @@ MonoBehaviour:
   audioManager: {fileID: 5436412928204898190}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!23 &1318488426701209787
 MeshRenderer:
@@ -20686,7 +20668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.4313376
+      value: -3.5313375
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -20694,7 +20676,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.2983627
+      value: -4.9383626
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24486,6 +24468,7 @@ MonoBehaviour:
   audioManager: {fileID: 1677802705393597705}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!1001 &3521850615423701433
 PrefabInstance:
@@ -26103,7 +26086,7 @@ PrefabInstance:
       objectReference: {fileID: 153343174258961195}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.4313376
+      value: -3.5313375
       objectReference: {fileID: 0}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -26111,7 +26094,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.2983627
+      value: -4.9383626
       objectReference: {fileID: 0}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27097,6 +27080,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2106458045}
     - target: {fileID: 2413283411139313126, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+      propertyPath: respawnNum
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2413283411139313126, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: audioManager
       value: 
       objectReference: {fileID: 1185361067}
@@ -27154,7 +27141,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.1
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalPosition.y
@@ -27162,7 +27149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.64
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27292,6 +27279,7 @@ MonoBehaviour:
   audioManager: {fileID: 5105173067371439681}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!1001 &4367398374298482942
 PrefabInstance:
@@ -27389,6 +27377,7 @@ MonoBehaviour:
   audioManager: {fileID: 3869396441004012436}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!4 &4384906388459086643
 Transform:
@@ -33271,6 +33260,7 @@ MonoBehaviour:
   audioManager: {fileID: 5640362427207938174}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!1001 &6005074072398255182
 PrefabInstance:
@@ -33921,11 +33911,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7847588599463054858, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -2.3999557
+      value: -2.3999481
+      objectReference: {fileID: 0}
+    - target: {fileID: 8097965413022147987, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 37.99994
       objectReference: {fileID: 0}
     - target: {fileID: 8097965413022147987, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -1.4999924
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 9163168098496343287, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
       propertyPath: m_IsActive
@@ -39807,9 +39801,11 @@ MonoBehaviour:
   isGrounded: 0
   doubleJump: 0
   fastFallDelay: 0.5
+  jumpVFX: {fileID: 0}
   dashSpeed: 30
   timeDash: 0
   canDash: 1
+  dashVFX: {fileID: 0}
   PlatformManager: {fileID: 0}
   platformUnlock: 0
   piedra: {fileID: 0}
@@ -39840,6 +39836,7 @@ MonoBehaviour:
   menuPausa: {fileID: 0}
   barraVida: {fileID: 0}
   bolasPoderes: {fileID: 0}
+  landParticles: {fileID: 0}
 --- !u!4 &8074005706225330723
 Transform:
   m_ObjectHideFlags: 0
@@ -40447,6 +40444,7 @@ MonoBehaviour:
   audioManager: {fileID: 5831206483556809829}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!33 &8230473917151232347
 MeshFilter:
@@ -41502,6 +41500,7 @@ MonoBehaviour:
   audioManager: {fileID: 4149633642405618393}
   orbActivatedSize: 0
   platformManager: {fileID: 0}
+  tiempoOrbe: 0
   yaActivada: 0
 --- !u!1001 &8631096856993828978
 PrefabInstance:

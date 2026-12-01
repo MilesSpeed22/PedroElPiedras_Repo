@@ -422,6 +422,7 @@ MonoBehaviour:
   emissiveMat: {fileID: 2100000, guid: b4b27744a4f562b459305eab843d455d, type: 2}
   baseMat: {fileID: 2100000, guid: 7e5d9af725c77fe4d815dd37db81f48f, type: 2}
   anim: {fileID: 7360329879235072200}
+  playerController: {fileID: 0}
   isLerping: 0
   actEffect: {fileID: 7372752938979754508}
 --- !u!65 &7660296216406677211
