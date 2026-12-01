@@ -5,7 +5,7 @@ public class BulletScript : MonoBehaviour
     GameObject player;
     PlayerController playerController;
 
-    public float speed = 10f;
+    public float speed = 20f;
 
     GameObject enemyTarget;
     // Start is called once before the first execution of Update after the MonoBehaviour is created

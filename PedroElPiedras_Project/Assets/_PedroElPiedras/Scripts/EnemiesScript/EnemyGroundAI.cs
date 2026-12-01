@@ -35,10 +35,12 @@ public class EnemyGroundAI : MonoBehaviour
             {
                 
                 agent.SetDestination(player.position);
+                StartCoroutine(ColCC());
             }
             else
             {
                 agent.SetDestination(target2.transform.position);
+                attackCol.SetActive(true);
             }
             
             anim.SetBool("Walk", true);
@@ -73,13 +75,13 @@ public class EnemyGroundAI : MonoBehaviour
     public void Attack()
     { 
         attack = true;
-        agent.speed = 50f;
+        agent.speed = 90f;
     }
 
     public void ResetAttack()
     {
         attack = false;
-        agent.speed = 5f;
+        agent.speed = 8f;
         agent.ResetPath();
 
     }
@@ -92,10 +94,14 @@ public class EnemyGroundAI : MonoBehaviour
     }
     IEnumerator CanAttackCC()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(2f);
         anim.SetBool("Walk", false);
         anim.SetTrigger("Attack");
     }
 
-   
+   IEnumerator ColCC()
+    {
+        yield return new WaitForSeconds(0.5f);
+        attackCol.SetActive(false);
+    }
 }
