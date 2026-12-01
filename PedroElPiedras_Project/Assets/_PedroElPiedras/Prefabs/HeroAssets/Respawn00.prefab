@@ -298,6 +298,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Respawn
   numRespawn: 0
+  rend: {fileID: 5874722422540304522}
   lerpTime: 1.5
   emissiveMat: {fileID: 2100000, guid: b4b27744a4f562b459305eab843d455d, type: 2}
   baseMat: {fileID: 2100000, guid: 7e5d9af725c77fe4d815dd37db81f48f, type: 2}
@@ -413,5 +414,10 @@ Animator:
 --- !u!4 &2015163987406156683 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+  m_PrefabInstance: {fileID: 2053066957791269984}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &5874722422540304522 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -3604355865736112918, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
   m_PrefabInstance: {fileID: 2053066957791269984}
   m_PrefabAsset: {fileID: 0}
