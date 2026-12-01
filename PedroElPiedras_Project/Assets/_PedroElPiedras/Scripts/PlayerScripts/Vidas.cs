@@ -13,12 +13,21 @@ public class Vidas : MonoBehaviour
     public float damageRateTime = 0f;
     public PlayerController playerController;
     private SkinnedMeshRenderer playerMesh;
+
+    public GameObject[] healPickUps;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerMesh = GetComponentInChildren<SkinnedMeshRenderer>();
     }
    
+     public void ResetHealPickUp()
+    {
+        for (int i = 0; i < healPickUps.Length; i++)
+        {
+            healPickUps[i].SetActive(true);
+        }
+    }
     public void Golpeado( float damage)
     {
         if(Time.time > damageRateTime)
@@ -31,10 +40,25 @@ public class Vidas : MonoBehaviour
             {
                 transform.position = playerController.respawn[playerController.respawnNum].position;
                 StartCoroutine(DelayVida());
+                ResetHealPickUp();
             }
             damageRateTime = Time.time + damageRate;
         }
         
+    }
+
+    public void Curar(float cura)
+    {
+        if (vida < maxVida)
+        {
+            vida += cura;
+            ActualizarBarraVida();
+        }
+        if(vida == maxVida)
+        {
+            vida = maxVida;
+            ActualizarBarraVida();
+        }
     }
 
     public void ActualizarBarraVida()

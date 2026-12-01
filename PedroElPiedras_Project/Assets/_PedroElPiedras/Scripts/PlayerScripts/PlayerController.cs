@@ -14,6 +14,9 @@ public class PlayerController : MonoBehaviour
     public AudioManager audioManager;
     public Rigidbody rb;
     private Animator animator;
+    Vidas vidas;
+
+    public int Energia;
     //movimiento (si cambio la speed cambiar tambien la funcion del dashCC())
     public float speed = 15f;
     public float rotationSpeed = 10f;
@@ -402,7 +405,11 @@ public class PlayerController : MonoBehaviour
         }
         if (other.CompareTag("Dead"))
         {
+            vidas = this.gameObject.GetComponent<Vidas>();
+            vidas.ResetHealPickUp();
             transform.position = respawn[respawnNum].position;
+            vidas.vida = vidas.maxVida;
+            vidas.ActualizarBarraVida();
         }
     }
     private void ActualizarObjetivos()
@@ -569,7 +576,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void Tutorial()
+    public void Tutorial(int tutoNum)
     {
         tutoriales[tutoNum].SetActive(true);
         playerInput.SwitchCurrentActionMap("Tutorial");
