@@ -37,6 +37,7 @@ public class PlayerController : MonoBehaviour
     private bool hasJumped;
     private float fallingTimer;
     public float fastFallDelay = 1f;
+    public VisualEffect jumpVFX;
     //Dash
     [Header("Dash")]
     public float dashSpeed = 30f;
@@ -264,22 +265,15 @@ public class PlayerController : MonoBehaviour
         // Velocidad horizontal actual
         Vector3 velocity = rb.linearVelocity;
 
-        Vector3 currentHorizontalVelocity =
-            new Vector3(velocity.x - velocidadEmpuje.x, 0f, velocity.z - velocidadEmpuje.z);
+        Vector3 currentHorizontalVelocity = new Vector3(velocity.x - velocidadEmpuje.x, 0f, velocity.z - velocidadEmpuje.z);
 
         // Velocidad horizontal deseada
         Vector3 targetVelocity = moveDirection * speed;
 
         // Aceleración al moverse y desaceleración al soltar el input
-        float rate = moveDirection.sqrMagnitude > 0.01f
-            ? acceleration
-            : deceleration;
+        float rate = moveDirection.sqrMagnitude > 0.01f ? acceleration : deceleration;
 
-        Vector3 newHorizontalVelocity = Vector3.MoveTowards(
-            currentHorizontalVelocity,
-            targetVelocity,
-            rate * Time.fixedDeltaTime
-        );
+        Vector3 newHorizontalVelocity = Vector3.MoveTowards(currentHorizontalVelocity, targetVelocity, rate * Time.fixedDeltaTime);
 
 
         //reducir empuje progresivamente
@@ -294,16 +288,9 @@ public class PlayerController : MonoBehaviour
         // Girar hacia donde se mueve el personaje
         if (moveDirection.sqrMagnitude > 0.01f)
         {
-            Quaternion targetRotation =
-                Quaternion.LookRotation(moveDirection);
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
 
-            rb.MoveRotation(
-                Quaternion.Slerp(
-                    rb.rotation,
-                    targetRotation,
-                    rotationSpeed * Time.fixedDeltaTime
-                )
-            );
+            rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime));
         }
     }
     private void Jump()
@@ -314,14 +301,12 @@ public class PlayerController : MonoBehaviour
             animator.SetTrigger("isJumping");
             doubleJump = false;
             audioManager.PlaySFX(0);
-        }
-       
-       
+            jumpVFX.Play();
+        }       
     }
     public void DoubleJump()
     {
         doubleJump = true;
-        
     }
 
     public void Dash()

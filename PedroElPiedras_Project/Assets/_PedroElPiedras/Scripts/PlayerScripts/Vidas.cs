@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,10 +12,11 @@ public class Vidas : MonoBehaviour
     public float damageRate = 0.5f;
     public float damageRateTime = 0f;
     public PlayerController playerController;
+    private SkinnedMeshRenderer playerMesh;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        playerMesh = GetComponentInChildren<SkinnedMeshRenderer>();
     }
    
     public void Golpeado( float damage)
@@ -23,6 +25,7 @@ public class Vidas : MonoBehaviour
         {
             vida -= damage;
             vida = Mathf.Clamp(vida, 0, maxVida);
+            StartCoroutine(Blink());
             ActualizarBarraVida();
             if (vida <= 0)
             {
@@ -46,5 +49,14 @@ public class Vidas : MonoBehaviour
 
     }
     
-    
+    IEnumerator Blink()
+    {
+        for (int i = 0; i < 6; i++)
+        {
+            playerMesh.enabled = !playerMesh.enabled;
+            yield return new WaitForSeconds(0.15f);
+        }
+
+        playerMesh.enabled = true;
+    }
 }

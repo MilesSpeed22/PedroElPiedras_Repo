@@ -2,10 +2,16 @@ using UnityEngine;
 
 public class PlayerFootsteps : MonoBehaviour
 {
-    public ParticleSystem rightFootParticles;
+    public ParticleSystem handParticles;
+    public ParticleSystem jumpParticles;
 
-    public void RightFoot()
+    public void HandParticles()
     {
-        rightFootParticles.Play();
+        handParticles.Play();
+    }
+
+    public void JumpParticles()
+    {
+        jumpParticles.Play();
     }
 }
