@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEngine.VFX;
 
 public class Respawn : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class Respawn : MonoBehaviour
     Color blackColor;
     Color currentColor;
     [SerializeField] bool isLerping;
+    [SerializeField] VisualEffect actEffect;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -41,6 +43,7 @@ public class Respawn : MonoBehaviour
             }
 
             anim.SetBool("Activate", true);
+            actEffect.Play();
         }
     }
     private void Update()
