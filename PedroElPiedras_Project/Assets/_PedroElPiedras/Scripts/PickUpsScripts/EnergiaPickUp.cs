@@ -10,6 +10,8 @@ public class EnergiaPickUp : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             other.GetComponent<PlayerController>().Energia++;
+            other.GetComponent<PlayerController>().EnergiaUIGestion();
+            other.GetComponent<PlayerController>().textEnergia.text = other.GetComponent<PlayerController>().Energia + "";
             Destroy(gameObject);
         }
     }

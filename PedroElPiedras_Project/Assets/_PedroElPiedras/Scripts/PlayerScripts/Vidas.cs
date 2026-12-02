@@ -9,6 +9,8 @@ public class Vidas : MonoBehaviour
     public float maxVida = 3f;
     public float damage;
     public Image barraVida;
+
+    public GameObject barraVidaObject;
     public float damageRate = 0.5f;
     public float damageRateTime = 0f;
     public PlayerController playerController;
@@ -53,6 +55,8 @@ public class Vidas : MonoBehaviour
         {
             vida += cura;
             ActualizarBarraVida();
+            playerController.Energia -= 3;
+            playerController.EnergiaUIGestion();
         }
         if(vida == maxVida)
         {
@@ -63,7 +67,9 @@ public class Vidas : MonoBehaviour
 
     public void ActualizarBarraVida()
     {
+        barraVidaObject.SetActive(true);
         barraVida.fillAmount = vida / maxVida;
+        StartCoroutine(QuitarBarraVida());
     }
     IEnumerator DelayVida()
     {
@@ -82,5 +88,11 @@ public class Vidas : MonoBehaviour
         }
 
         playerMesh.enabled = true;
+    }
+
+    IEnumerator QuitarBarraVida()
+    {
+        yield return new WaitForSeconds(2);
+        barraVidaObject.SetActive(false);
     }
 }

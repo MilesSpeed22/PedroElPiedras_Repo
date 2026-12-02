@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine.VFX;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
@@ -16,7 +17,11 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     Vidas vidas;
 
-    public int Energia;
+    public float Energia;
+    public TextMeshProUGUI textEnergia;
+    public GameObject EnergiaUI;
+
+    public float Estrellas;
     //movimiento (si cambio la speed cambiar tambien la funcion del dashCC())
     public float speed = 15f;
     public float rotationSpeed = 10f;
@@ -113,6 +118,8 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
+        vidas = GetComponent<Vidas>();
+
     }
 
     void Update()
@@ -230,11 +237,11 @@ public class PlayerController : MonoBehaviour
             
         }
     }
-    public void OnPiedra(InputAction.CallbackContext context)
+    public void OnCurarse(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
-            //Piedra();
+            vidas.Curar(1);
         }
     }
     public void OnDisparo(InputAction.CallbackContext context)
@@ -326,6 +333,7 @@ public class PlayerController : MonoBehaviour
         }
         
     }
+
     public void MoverseCorrutina()
     {
         StartCoroutine(MoverseCC());
@@ -379,13 +387,28 @@ public class PlayerController : MonoBehaviour
 
     public void Disparo()
     {
-        if(enemyTarget != null && canDisparar)
+        if(enemyTarget != null && canDisparar && Energia>0)
         {
             Instantiate(bullet, bulletPos.position, Quaternion.identity);
             canDisparar = false;
             StartCoroutine(DisparoCC());
+            EnergiaUIGestion();
+            Energia--;
+            
         }
         
+    }
+    public void EnergiaUIGestion()
+    {
+        StartCoroutine(QuitarEnergiaUI());
+    }
+    public IEnumerator QuitarEnergiaUI()
+    {
+        EnergiaUI.SetActive(true);
+        textEnergia.text = Energia + "";
+        yield return new WaitForSeconds(2f);
+        EnergiaUI.SetActive(false);
+
     }
     private void OnTriggerEnter(Collider other)
     {

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1722797555595931782}
   - component: {fileID: 4705459093196159995}
   - component: {fileID: 609361187194442637}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PF_HealPickUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
