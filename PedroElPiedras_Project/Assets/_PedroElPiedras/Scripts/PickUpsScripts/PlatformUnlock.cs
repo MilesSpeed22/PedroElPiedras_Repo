@@ -14,7 +14,7 @@ public class PlatformUnlock : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             playerController = other.GetComponent<PlayerController>();
-            if (playerController.Energia >= 8)
+            if (playerController.Estrellas >= 6)
             {
                 other.GetComponent<PlayerController>().platformUnlock = true;
 
@@ -24,7 +24,7 @@ public class PlatformUnlock : MonoBehaviour
             }
             else
             {
-                contadorPlataforma.text = playerController.Energia + " / 8";
+                contadorPlataforma.text = playerController.Estrellas + " / 6";
                 contador.SetActive(true);
                 StartCoroutine(ContadorCC());
             }
