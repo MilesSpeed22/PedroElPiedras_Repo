@@ -331,7 +331,9 @@ public class PlayerController : MonoBehaviour
 
     public void Dash()
     {
-        if (canDash)
+        float horizontalSpeed = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z).magnitude;
+
+        if (canDash && horizontalSpeed >= 0.1f)
         {
             animator.SetTrigger("isDashing");
             speed = dashSpeed;
@@ -341,6 +343,7 @@ public class PlayerController : MonoBehaviour
             audioManager.PlaySFX(1);
             dashVFX.Play();
         }
+        else return;
         
     }
 

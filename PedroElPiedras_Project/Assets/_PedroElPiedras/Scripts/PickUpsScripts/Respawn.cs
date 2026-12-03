@@ -51,7 +51,7 @@ public class Respawn : MonoBehaviour
     }
     private void Update()
     {
-        if (playerController.respawnNum != numRespawn && !apagado)
+        if (playerController != null && playerController.respawnNum != numRespawn && !apagado)
         {
             StartCoroutine(LerpApagado());
         }
