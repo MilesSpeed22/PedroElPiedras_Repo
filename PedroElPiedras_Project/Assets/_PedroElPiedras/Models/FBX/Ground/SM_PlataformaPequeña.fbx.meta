@@ -7,12 +7,62 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Hoja.001
+    second: {fileID: 2100000, guid: 0943d8c269c435a4e82681aba67330c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_01
+    second: {fileID: 2100000, guid: 37b10a6af10c3ad43993e4c9607b7f20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_02
+    second: {fileID: 2100000, guid: 943c595e3700cfd4b946acf04c0d7312, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_03
+    second: {fileID: 2100000, guid: 70efacafcce57c844ad662d1e557bac0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_04
+    second: {fileID: 2100000, guid: afa9c5112a5be384799cdfe897d5daa1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_05
+    second: {fileID: 2100000, guid: c38bf975b7716374eb1a47a9f9fc0682, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_06
+    second: {fileID: 2100000, guid: a83c3e40a43de46439d76871cd1e40b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_07
+    second: {fileID: 2100000, guid: 3b5b3c9cb6c2e704d96ad31b655b803e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra_09
+    second: {fileID: 2100000, guid: 76cefbace89303048a5ec9c19a23ffcb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Rocas
     second: {fileID: 2100000, guid: d33a88100fd861a458fd2f0c5eede01c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: M_Superficie
+    second: {fileID: 2100000, guid: ed3f2f42007ade742a1408473da61e50, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Superficie.001
     second: {fileID: 2100000, guid: ed3f2f42007ade742a1408473da61e50, type: 2}
   materials:
     materialImportMode: 2
