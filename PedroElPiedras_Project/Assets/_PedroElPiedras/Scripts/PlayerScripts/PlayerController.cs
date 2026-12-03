@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine.VFX;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
@@ -14,6 +15,16 @@ public class PlayerController : MonoBehaviour
     public AudioManager audioManager;
     public Rigidbody rb;
     private Animator animator;
+    Vidas vidas;
+
+    public float Energia;
+    public TextMeshProUGUI textEnergia;
+    public GameObject EnergiaUI;
+    public GameObject EstrellasUI;
+    public TextMeshProUGUI textEstrellas;
+   
+
+    public float Estrellas;
     //movimiento (si cambio la speed cambiar tambien la funcion del dashCC())
     public float speed = 15f;
     public float rotationSpeed = 10f;
@@ -110,6 +121,8 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
+        vidas = GetComponent<Vidas>();
+
     }
 
     void Update()
@@ -227,11 +240,11 @@ public class PlayerController : MonoBehaviour
             
         }
     }
-    public void OnPiedra(InputAction.CallbackContext context)
+    public void OnCurarse(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
-            //Piedra();
+            vidas.Curar(1);
         }
     }
     public void OnDisparo(InputAction.CallbackContext context)
@@ -239,6 +252,13 @@ public class PlayerController : MonoBehaviour
         if (context.performed)
         {
            Disparo();
+        }
+    }
+    public void OnMostrarUI(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            MostrarUI();
         }
     }
 
@@ -323,6 +343,7 @@ public class PlayerController : MonoBehaviour
         }
         
     }
+
     public void MoverseCorrutina()
     {
         StartCoroutine(MoverseCC());
@@ -376,14 +397,49 @@ public class PlayerController : MonoBehaviour
 
     public void Disparo()
     {
-        if(enemyTarget != null && canDisparar)
+        if(enemyTarget != null && canDisparar && Energia>0)
         {
             Instantiate(bullet, bulletPos.position, Quaternion.identity);
             canDisparar = false;
             StartCoroutine(DisparoCC());
+            EnergiaUIGestion();
+            Energia--;
+            
         }
         
     }
+    public void EnergiaUIGestion()
+    {
+        StartCoroutine(QuitarEnergiaUI());
+    }
+
+    public void MostrarUI()
+    {
+        EnergiaUIGestion();
+        EstrellasUIGestion();
+        vidas.BarraVidaUIGestion();
+        
+    }
+    public IEnumerator QuitarEnergiaUI()
+    {
+        EnergiaUI.SetActive(true);
+        textEnergia.text = Energia + "";
+        yield return new WaitForSeconds(2f);
+        EnergiaUI.SetActive(false);
+    }
+    public void EstrellasUIGestion()
+    {
+        StartCoroutine(QuitarEstrellasUI());
+    }
+    IEnumerator QuitarEstrellasUI()
+    {
+        EstrellasUI.SetActive(true);
+        textEstrellas.text = Estrellas + "";
+        yield return new WaitForSeconds(2f);
+        EstrellasUI.SetActive(false);
+    }
+
+  
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))
@@ -402,7 +458,11 @@ public class PlayerController : MonoBehaviour
         }
         if (other.CompareTag("Dead"))
         {
+            vidas = this.gameObject.GetComponent<Vidas>();
+            vidas.ResetHealPickUp();
             transform.position = respawn[respawnNum].position;
+            vidas.vida = vidas.maxVida;
+            vidas.ActualizarBarraVida();
         }
     }
     private void ActualizarObjetivos()
@@ -569,7 +629,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void Tutorial()
+    public void Tutorial(int tutoNum)
     {
         tutoriales[tutoNum].SetActive(true);
         playerInput.SwitchCurrentActionMap("Tutorial");

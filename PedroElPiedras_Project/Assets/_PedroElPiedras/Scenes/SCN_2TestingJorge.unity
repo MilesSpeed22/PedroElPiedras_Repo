@@ -385,6 +385,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2710622587109404322, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
   m_PrefabInstance: {fileID: 195810826}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &195810830 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2686381820326630230, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
+  m_PrefabInstance: {fileID: 195810826}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &273486064
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1282,6 +1293,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2413283411139313126, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+      propertyPath: EnergiaUI
+      value: 
+      objectReference: {fileID: 195810828}
+    - target: {fileID: 2413283411139313126, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: barraVida
       value: 
       objectReference: {fileID: 195810829}
@@ -1289,6 +1304,10 @@ PrefabInstance:
       propertyPath: menuPausa
       value: 
       objectReference: {fileID: 195810827}
+    - target: {fileID: 2413283411139313126, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+      propertyPath: textEnergia
+      value: 
+      objectReference: {fileID: 195810830}
     - target: {fileID: 2413283411139313126, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: audioManager
       value: 
@@ -1377,6 +1396,10 @@ PrefabInstance:
       propertyPath: barraVida
       value: 
       objectReference: {fileID: 2023933134}
+    - target: {fileID: 8676808437250222326, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+      propertyPath: barraVidaObject
+      value: 
+      objectReference: {fileID: 195810829}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1634,7 +1657,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_TagString
@@ -2117,7 +2140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_TagString
@@ -2270,7 +2293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_TagString
@@ -2668,7 +2691,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8756000434378734926, guid: 8948adc4582023542875c169df4050da, type: 3}
       propertyPath: m_TagString
