@@ -49,6 +49,7 @@ public class PlayerController : MonoBehaviour
     private float fallingTimer;
     public float fastFallDelay = 1f;
     public VisualEffect jumpVFX;
+    public ParticleSystem fallParticles;
     //Dash
     [Header("Dash")]
     public float dashSpeed = 30f;
@@ -178,18 +179,24 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("isFalling", isFalling);
         animator.SetBool("isFastFalling", isFastFalling);
+        fallParticles.Play();
        
         UpdateJumpAnimations();
 
         Vector3 horizontalVelocity = rb.linearVelocity;
         horizontalVelocity.y = 0f;
         animator.SetFloat("horizontalSpeed", horizontalVelocity.magnitude);
+
+        Vector3 verticalSpeed = rb.linearVelocity;
+        verticalSpeed.x = 0f;
+        verticalSpeed.z = 0f;
     }
     private void FixedUpdate()
     {
         if (isHanging || isClimbing) return;
         Movimiento();       
         UpdateAnimations();
+        
     }
     
   
