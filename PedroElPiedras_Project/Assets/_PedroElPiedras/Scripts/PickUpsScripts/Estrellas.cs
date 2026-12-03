@@ -7,6 +7,7 @@ public class Estrellas : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             other.GetComponent<PlayerController>().Estrellas++;
+            other.GetComponent<PlayerController>().EstrellasUIGestion();
             Destroy(gameObject);
         }
     }

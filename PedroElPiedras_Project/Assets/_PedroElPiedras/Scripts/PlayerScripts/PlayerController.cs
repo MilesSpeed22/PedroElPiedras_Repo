@@ -20,6 +20,9 @@ public class PlayerController : MonoBehaviour
     public float Energia;
     public TextMeshProUGUI textEnergia;
     public GameObject EnergiaUI;
+    public GameObject EstrellasUI;
+    public TextMeshProUGUI textEstrellas;
+   
 
     public float Estrellas;
     //movimiento (si cambio la speed cambiar tambien la funcion del dashCC())
@@ -251,6 +254,13 @@ public class PlayerController : MonoBehaviour
            Disparo();
         }
     }
+    public void OnMostrarUI(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            MostrarUI();
+        }
+    }
 
     private void Movimiento()
     {
@@ -402,14 +412,34 @@ public class PlayerController : MonoBehaviour
     {
         StartCoroutine(QuitarEnergiaUI());
     }
+
+    public void MostrarUI()
+    {
+        EnergiaUIGestion();
+        EstrellasUIGestion();
+        vidas.BarraVidaUIGestion();
+        
+    }
     public IEnumerator QuitarEnergiaUI()
     {
         EnergiaUI.SetActive(true);
         textEnergia.text = Energia + "";
         yield return new WaitForSeconds(2f);
         EnergiaUI.SetActive(false);
-
     }
+    public void EstrellasUIGestion()
+    {
+        StartCoroutine(QuitarEstrellasUI());
+    }
+    IEnumerator QuitarEstrellasUI()
+    {
+        EstrellasUI.SetActive(true);
+        textEstrellas.text = Estrellas + "";
+        yield return new WaitForSeconds(2f);
+        EstrellasUI.SetActive(false);
+    }
+
+  
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))
