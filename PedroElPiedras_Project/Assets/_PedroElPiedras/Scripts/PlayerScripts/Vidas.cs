@@ -52,7 +52,7 @@ public class Vidas : MonoBehaviour
 
     public void Curar(float cura)
     {
-        if (vida < maxVida)
+        if (vida < maxVida && playerController.Energia>=3)
         {
             vida += cura;
             ActualizarBarraVida();
