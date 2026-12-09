@@ -179,7 +179,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1
+  m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8362166669889549795
 MonoBehaviour:
@@ -222,7 +222,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: -1.06, y: 0, z: 0}
 --- !u!135 &2328811368590530996
 SphereCollider:
@@ -243,7 +243,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: 1.27, y: 0, z: 0}
 --- !u!135 &4484355252592167955
 SphereCollider:
@@ -264,7 +264,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: 0, y: 0, z: -1.21}
 --- !u!135 &4650250118598570478
 SphereCollider:
@@ -285,7 +285,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: 0, y: 0, z: 1.3}
 --- !u!135 &732509224253671004
 SphereCollider:
@@ -306,7 +306,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: -0.75, y: 0, z: 0.86}
 --- !u!135 &6222604041683819474
 SphereCollider:
@@ -327,7 +327,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: -0.88, y: 0, z: -0.76}
 --- !u!135 &6234957994841077897
 SphereCollider:
@@ -348,7 +348,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: 0.96, y: 0, z: -0.75}
 --- !u!135 &1854558532374076346
 SphereCollider:
@@ -369,7 +369,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Center: {x: 0.86, y: 0, z: 0.81}
 --- !u!1 &1500397825209167483
 GameObject:

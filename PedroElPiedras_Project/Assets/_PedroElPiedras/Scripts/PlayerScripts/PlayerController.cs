@@ -76,10 +76,11 @@ public class PlayerController : MonoBehaviour
     [Header("Disparo")]
     public GameObject bullet;
     public Transform bulletPos;
+    public GameObject bulletPossObject;
     public List<GameObject> enemies = new List<GameObject>();
     public GameObject enemyTarget;
     bool canDisparar = true;
-
+    public bool disparoUnlock;
     //Tutoriales
     [Header("Tutoriales")]
     public GameObject[] tutoriales;
@@ -400,15 +401,19 @@ public class PlayerController : MonoBehaviour
 
     public void Disparo()
     {
-        if(enemyTarget != null && canDisparar && Energia>0)
+        if (disparoUnlock)
         {
-            Instantiate(bullet, bulletPos.position, Quaternion.identity);
-            canDisparar = false;
-            StartCoroutine(DisparoCC());
-            EnergiaUIGestion();
-            Energia--;
-            
+            bulletPossObject.SetActive(true);
+            if (enemyTarget != null && canDisparar && Energia > 0)
+            {
+                Instantiate(bullet, bulletPos.position, Quaternion.identity);
+                canDisparar = false;
+                StartCoroutine(DisparoCC());
+                EnergiaUIGestion();
+                Energia--;
+            }
         }
+    
         
     }
     public void EnergiaUIGestion()
