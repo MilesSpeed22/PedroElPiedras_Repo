@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,12 +17,16 @@ public class Vidas : MonoBehaviour
     public float damageRateTime = 0f;
     public PlayerController playerController;
     private SkinnedMeshRenderer playerMesh;
+    Animator anim;
+    public bool isDying = false;
+    [SerializeField] Rigidbody rb;
 
     public GameObject[] healPickUps;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerMesh = GetComponentInChildren<SkinnedMeshRenderer>();
+        anim = GetComponentInChildren<Animator>();
     }
    
      public void ResetHealPickUp()
@@ -31,17 +36,19 @@ public class Vidas : MonoBehaviour
             healPickUps[i].SetActive(true);
         }
     }
-    public void Golpeado( float damage)
+    public void Golpeado(float damage)
     {
         if(Time.time > damageRateTime)
         {
+            if (isDying) return;
             vida -= damage;
             vida = Mathf.Clamp(vida, 0, maxVida);
             StartCoroutine(Blink());
             ActualizarBarraVida();
+            anim.SetTrigger("isDamaged");
             if (vida <= 0)
             {
-                transform.position = playerController.respawn[playerController.respawnNum].position;
+                StartCoroutine(AnimacionMuerte());
                 StartCoroutine(DelayVida());
                 ResetHealPickUp();
             }
@@ -79,6 +86,24 @@ public class Vidas : MonoBehaviour
         vida = maxVida;
         ActualizarBarraVida();
 
+    }
+
+    IEnumerator AnimacionMuerte()
+    {
+        isDying = true;
+
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        anim.SetTrigger("isDead");
+        yield return null;
+
+        yield return new WaitUntil(() => anim.GetCurrentAnimatorStateInfo(0).IsName("AM_Death"));
+        yield return new WaitUntil(() => anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f);
+
+        transform.position = playerController.respawn[playerController.respawnNum].position;
+        rb.isKinematic = false;
+        isDying = false;
     }
     
     IEnumerator Blink()

@@ -49,7 +49,7 @@ public class PlayerController : MonoBehaviour
     private float fallingTimer;
     public float fastFallDelay = 1f;
     public VisualEffect jumpVFX;
-    public ParticleSystem fallParticles;
+
     //Dash
     [Header("Dash")]
     public float dashSpeed = 30f;
@@ -73,6 +73,8 @@ public class PlayerController : MonoBehaviour
     [Header("Respawn")]
     public Transform[] respawn;
     public int respawnNum = 0;
+    private Vidas vidasScript;
+
     //Disparo
     [Header("Disparo")]
     public GameObject bullet;
@@ -88,14 +90,12 @@ public class PlayerController : MonoBehaviour
 
     [Header("Agarrarse a bordes")]
     [SerializeField] private LayerMask ledgeLayer;
-
     [SerializeField] private float wallCheckDistance = 0.8f;
     [SerializeField] private float chestHeight = 1.2f;
     [SerializeField] private float ledgeCheckDistance = 2f;
     [SerializeField] private float topProbeForward = 0.5f;
     [SerializeField] private float hangDrop = 1.4f;
     [SerializeField] private float hangOffset = 0.15f;
-    [SerializeField] private float climbSpeed = 4f;
     [SerializeField] private CapsuleCollider playerCollider;
     public float ledgeGrabCooldown = 0.5f;
     private bool canGrabLedge = true;
@@ -122,7 +122,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
-        vidas = GetComponent<Vidas>();
+        vidasScript = GetComponent<Vidas>();
 
     }
 
@@ -179,7 +179,6 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("isFalling", isFalling);
         animator.SetBool("isFastFalling", isFastFalling);
-        fallParticles.Play();
        
         UpdateJumpAnimations();
 
@@ -273,6 +272,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Camera.main == null) return;
         if (isHanging || isClimbing) return;
+        if (vidasScript.isDying == true) return;
 
         Vector3 camForward = Camera.main.transform.forward;
         Vector3 camRight = Camera.main.transform.right;

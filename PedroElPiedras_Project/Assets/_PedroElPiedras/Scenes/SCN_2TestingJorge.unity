@@ -1389,6 +1389,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 8676808437250222326, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+      propertyPath: rb
+      value: 
+      objectReference: {fileID: 1443700307}
+    - target: {fileID: 8676808437250222326, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: damage
       value: 0
       objectReference: {fileID: 0}
@@ -1848,6 +1852,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58c2664825f8ab84f99db5c513bbd3e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vidas
+--- !u!54 &1443700307 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 7437170561540942080, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+  m_PrefabInstance: {fileID: 1040158766}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1457259929
 GameObject:
   m_ObjectHideFlags: 0
