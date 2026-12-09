@@ -469,6 +469,7 @@ public class PlayerController : MonoBehaviour
             vidas = this.gameObject.GetComponent<Vidas>();
             vidas.ResetHealPickUp();
             transform.position = respawn[respawnNum].position;
+            rb.linearVelocity = Vector3.zero;
             vidas.vida = vidas.maxVida;
             vidas.ActualizarBarraVida();
         }
