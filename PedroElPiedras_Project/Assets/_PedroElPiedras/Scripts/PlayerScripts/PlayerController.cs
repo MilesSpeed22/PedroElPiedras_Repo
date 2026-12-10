@@ -403,7 +403,7 @@ public class PlayerController : MonoBehaviour
     {
         if (disparoUnlock)
         {
-            bulletPossObject.SetActive(true);
+            
             if (enemyTarget != null && canDisparar && Energia > 0)
             {
                 Instantiate(bullet, bulletPos.position, Quaternion.identity);
@@ -450,7 +450,7 @@ public class PlayerController : MonoBehaviour
   
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") && other.CompareTag("Rocks"))
         {
             enemies.Add(other.gameObject);
             ActualizarObjetivos();
@@ -459,7 +459,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") && other.CompareTag("Rocks"))
         {
             enemies.Remove(other.gameObject);
             ActualizarObjetivos();

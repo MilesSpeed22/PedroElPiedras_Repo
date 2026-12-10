@@ -40,12 +40,13 @@ public class BulletScript : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            //Destroy(gameObject);
             collision.gameObject.GetComponent<EnemyVidas>().Damage();
         }
+        if (collision.gameObject.CompareTag("Rocks"))
+        {
+            collision.gameObject.GetComponent<RocaRompible>().Damage();
+        }
 
-        
-        
         if (collision.gameObject.CompareTag("Shield"))
         {
             Debug.Log("shield");
