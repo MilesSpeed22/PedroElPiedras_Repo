@@ -11,6 +11,7 @@ public class Vidas : MonoBehaviour
     public float damage;
     public Image barraVida;
     public CanvasGroup deathScreen;
+    public CameraAnimations cmCamera;
 
     public GameObject barraVidaObject;
     public GameObject costeCurarObject;
@@ -45,6 +46,7 @@ public class Vidas : MonoBehaviour
             if (isDying) return;
             vida -= damage;
             vida = Mathf.Clamp(vida, 0, maxVida);
+            cmCamera.Shake(20f, 0.2f);
             StartCoroutine(Blink());
             ActualizarBarraVida();
             anim.SetTrigger("isDamaged");
@@ -97,6 +99,7 @@ public class Vidas : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.isKinematic = true;
 
+        StartCoroutine(cmCamera.Zoom(35f, 1f));
         anim.SetTrigger("isDead");
         yield return null;
 
@@ -106,10 +109,11 @@ public class Vidas : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         yield return StartCoroutine(FadeScreen(0f, 1f, 1f));
         transform.position = playerController.respawn[playerController.respawnNum].position;
+        yield return StartCoroutine(cmCamera.ResetCamera());
         anim.SetTrigger("isIdle");
-    
-        deathScreen.gameObject.SetActive(false);
-        
+        yield return StartCoroutine(FadeScreen(1f, 0f, 1f));
+
+
         rb.isKinematic = false;
         isDying = false;
     }
