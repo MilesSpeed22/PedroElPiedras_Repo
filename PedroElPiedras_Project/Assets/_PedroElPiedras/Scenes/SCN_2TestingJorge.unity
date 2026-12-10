@@ -277,9 +277,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4048250464328638, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 560905321471022388, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 4214415381093847045, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7519695442006819254, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
       propertyPath: m_Pivot.x
@@ -1393,6 +1401,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1443700307}
     - target: {fileID: 8676808437250222326, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+      propertyPath: vida
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8676808437250222326, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: damage
       value: 0
       objectReference: {fileID: 0}
@@ -1400,6 +1412,10 @@ PrefabInstance:
       propertyPath: barraVida
       value: 
       objectReference: {fileID: 2023933134}
+    - target: {fileID: 8676808437250222326, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
+      propertyPath: deathScreen
+      value: 
+      objectReference: {fileID: 1926314497}
     - target: {fileID: 8676808437250222326, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: barraVidaObject
       value: 
@@ -2734,6 +2750,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3110470684883386643, guid: 8948adc4582023542875c169df4050da, type: 3}
   m_PrefabInstance: {fileID: 1925667225}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &1926314497 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 4048250464328638, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
+  m_PrefabInstance: {fileID: 195810826}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1926508723 stripped
 Transform:
