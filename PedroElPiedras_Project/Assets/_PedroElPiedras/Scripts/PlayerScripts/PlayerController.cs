@@ -84,6 +84,9 @@ public class PlayerController : MonoBehaviour
     public GameObject enemyTarget;
     bool canDisparar = true;
     public bool disparoUnlock;
+    private GameObject targetObject;
+        
+
     //Tutoriales
     [Header("Tutoriales")]
     public GameObject[] tutoriales;
@@ -487,10 +490,12 @@ public class PlayerController : MonoBehaviour
     {
         if (enemies.Count == 0)
         {
+            enemyTarget.GetComponent<EnemyVidas>().TargetDesactivate();
             enemyTarget = null;
+            
             return;
         }
-
+        
         float distanciaMasCorta = Mathf.Infinity;
         GameObject enemigoMasCercano = null;
 
@@ -506,7 +511,12 @@ public class PlayerController : MonoBehaviour
                 enemigoMasCercano = enemy;
             }
         }
+        if (enemyTarget)
+        {
+            enemyTarget.GetComponent<EnemyVidas>().TargetDesactivate();
+        }
         enemyTarget = enemigoMasCercano;
+        enemyTarget.GetComponent<EnemyVidas>().TargetActivate();
     }
     IEnumerator DisparoCC()
     {

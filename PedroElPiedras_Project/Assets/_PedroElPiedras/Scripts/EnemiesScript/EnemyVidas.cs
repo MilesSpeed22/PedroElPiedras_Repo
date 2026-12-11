@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyVidas : MonoBehaviour
 {
     [SerializeField] private float vidas = 3f;
+    public GameObject targetPlayer;
     
     void Update()
     {
@@ -16,5 +17,12 @@ public class EnemyVidas : MonoBehaviour
     {
         vidas--;
     }
-    
+    public void TargetActivate()
+    {
+        targetPlayer.SetActive(true);
+    }
+    public void TargetDesactivate()
+    {
+        targetPlayer.SetActive(false);
+    }
 }
