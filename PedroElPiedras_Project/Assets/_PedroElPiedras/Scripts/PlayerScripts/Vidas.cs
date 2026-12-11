@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,8 @@ public class Vidas : MonoBehaviour
     public float maxVida = 3f;
     public float damage;
     public Image barraVida;
+    public CanvasGroup deathScreen;
+    public CameraAnimations cmCamera;
 
     public GameObject barraVidaObject;
     public GameObject costeCurarObject;
@@ -16,12 +19,17 @@ public class Vidas : MonoBehaviour
     public float damageRateTime = 0f;
     public PlayerController playerController;
     private SkinnedMeshRenderer playerMesh;
+    Animator anim;
+    public bool isDying = false;
+    [SerializeField] Rigidbody rb;
+    
 
     public GameObject[] healPickUps;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerMesh = GetComponentInChildren<SkinnedMeshRenderer>();
+        anim = GetComponentInChildren<Animator>();
     }
    
      public void ResetHealPickUp()
@@ -31,17 +39,20 @@ public class Vidas : MonoBehaviour
             healPickUps[i].SetActive(true);
         }
     }
-    public void Golpeado( float damage)
+    public void Golpeado(float damage)
     {
         if(Time.time > damageRateTime)
         {
+            if (isDying) return;
             vida -= damage;
             vida = Mathf.Clamp(vida, 0, maxVida);
+            cmCamera.Shake(20f, 0.2f);
             StartCoroutine(Blink());
             ActualizarBarraVida();
+            anim.SetTrigger("isDamaged");
             if (vida <= 0)
             {
-                transform.position = playerController.respawn[playerController.respawnNum].position;
+                StartCoroutine(AnimacionMuerte());
                 StartCoroutine(DelayVida());
                 ResetHealPickUp();
             }
@@ -80,6 +91,32 @@ public class Vidas : MonoBehaviour
         ActualizarBarraVida();
 
     }
+
+    IEnumerator AnimacionMuerte()
+    {
+        isDying = true;
+
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        StartCoroutine(cmCamera.Zoom(35f, 1f));
+        anim.SetTrigger("isDead");
+        yield return null;
+
+        yield return new WaitUntil(() => anim.GetCurrentAnimatorStateInfo(0).IsName("AM_Death"));
+        yield return new WaitUntil(() => anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.8f);
+        
+        yield return new WaitForSeconds(0.5f);
+        yield return StartCoroutine(FadeScreen(0f, 1f, 1f));
+        transform.position = playerController.respawn[playerController.respawnNum].position;
+        yield return StartCoroutine(cmCamera.ResetCamera());
+        anim.SetTrigger("isIdle");
+        yield return StartCoroutine(FadeScreen(1f, 0f, 1f));
+
+
+        rb.isKinematic = false;
+        isDying = false;
+    }
     
     IEnumerator Blink()
     {
@@ -90,6 +127,24 @@ public class Vidas : MonoBehaviour
         }
 
         playerMesh.enabled = true;
+    }
+
+    IEnumerator FadeScreen(float start, float end, float duration)
+    {
+        float elapsed = 0f;
+
+        deathScreen.alpha = start;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            deathScreen.alpha = Mathf.Lerp(start, end, elapsed / duration);
+
+            yield return null;
+        }
+
+        deathScreen.alpha = end;
     }
     public void BarraVidaUIGestion()
     {
