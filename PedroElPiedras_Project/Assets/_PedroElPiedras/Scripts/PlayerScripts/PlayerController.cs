@@ -457,7 +457,7 @@ public class PlayerController : MonoBehaviour
   
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy") && other.CompareTag("Rocks"))
+        if (other.CompareTag("Enemy") || other.CompareTag("Rocks"))
         {
             enemies.Add(other.gameObject);
             ActualizarObjetivos();
@@ -466,7 +466,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Enemy") && other.CompareTag("Rocks"))
+        if (other.CompareTag("Enemy") || other.CompareTag("Rocks"))
         {
             enemies.Remove(other.gameObject);
             ActualizarObjetivos();
