@@ -3,67 +3,7 @@ guid: 441b7001c2c746541912e85d2ff5107e
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Hoja
-    second: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Enredaderas
-    second: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_GroundTest
-    second: {fileID: 2100000, guid: ed3f2f42007ade742a1408473da61e50, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra01
-    second: {fileID: 2100000, guid: a4a7643fe90455c499835520eecfba8f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra02
-    second: {fileID: 2100000, guid: 09faf415ea6cb274b8a2536040e521e4, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra03
-    second: {fileID: 2100000, guid: e851413d0eda99e47a64b5af2ff3c61a, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra04
-    second: {fileID: 2100000, guid: bf3dcc0418b065f4db2eb23f194c0384, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra05
-    second: {fileID: 2100000, guid: ae56831b0db164c478feaed862e6094d, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra06
-    second: {fileID: 2100000, guid: 579f312ad1f08894c8b79c145d20dea8, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra07
-    second: {fileID: 2100000, guid: cf6dbbba755a13543bbed50c6f88f7af, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra08
-    second: {fileID: 2100000, guid: e3f596f78d3a84447aa596e7b004ecc2, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: M_Piedra09
-    second: {fileID: 2100000, guid: 0800f6fa6e42b7e44bc30be85305874c, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -106,7 +46,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
