@@ -9,6 +9,9 @@ public class PlatformUnlock : MonoBehaviour
     public TextMeshProUGUI contadorPlataforma;
     public GameObject contador;
     PlayerController playerController;
+    public GameObject Portal;
+
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
@@ -27,6 +30,7 @@ public class PlatformUnlock : MonoBehaviour
                 contadorPlataforma.text = playerController.Estrellas + " / 6";
                 contador.SetActive(true);
                 StartCoroutine(ContadorCC());
+                Portal.SetActive(true);
             }
             
         }
