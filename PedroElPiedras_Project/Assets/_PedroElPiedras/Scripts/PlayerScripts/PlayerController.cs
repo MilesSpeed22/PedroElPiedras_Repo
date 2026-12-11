@@ -73,7 +73,7 @@ public class PlayerController : MonoBehaviour
     [Header("Respawn")]
     public Transform[] respawn;
     public int respawnNum = 0;
-    private Vidas vidasScript;
+    //private Vidas vidasScript;
 
     //Disparo
     [Header("Disparo")]
@@ -123,7 +123,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
-        vidasScript = GetComponent<Vidas>();
+        vidas = GetComponent<Vidas>();
 
     }
 
@@ -273,7 +273,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Camera.main == null) return;
         if (isHanging || isClimbing) return;
-        if (vidasScript.isDying == true) return;
+        if (vidas.isDying == true) return;
 
         Vector3 camForward = Camera.main.transform.forward;
         Vector3 camRight = Camera.main.transform.right;
@@ -329,7 +329,7 @@ public class PlayerController : MonoBehaviour
             animator.SetTrigger("isJumping");
             doubleJump = false;
             audioManager.PlaySFX(0);
-            jumpVFX.Play();
+            //jumpVFX.Play();
         }       
     }
     public void DoubleJump()
@@ -473,7 +473,9 @@ public class PlayerController : MonoBehaviour
         }
         if (other.CompareTag("Dead"))
         {
+            
             vidas = this.gameObject.GetComponent<Vidas>();
+            vidas.FadeScreenGestion();
             vidas.ResetHealPickUp();
             transform.position = respawn[respawnNum].position;
             rb.linearVelocity = Vector3.zero;
