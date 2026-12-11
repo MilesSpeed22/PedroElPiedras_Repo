@@ -512,7 +512,7 @@ PrefabInstance:
       objectReference: {fileID: 266203025}
     - target: {fileID: 8362166669889549795, guid: d65ff34115f2f0949a7432d789d5d676, type: 3}
       propertyPath: duracion
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8362166669889549795, guid: d65ff34115f2f0949a7432d789d5d676, type: 3}
       propertyPath: playerController
@@ -2114,7 +2114,7 @@ MonoBehaviour:
   puntoIntermedio: {fileID: 1762888073}
   puntoDestino: {fileID: 1031555520}
   rotacionFinal: {x: 1.118, y: -163.817, z: -5.53}
-  duracion: 1
+  duracion: 0.7
   tiempoEspera: 5
   iniciarAutomaticamente: 0
   manager: {fileID: 1269913972}
@@ -2329,7 +2329,7 @@ PrefabInstance:
       objectReference: {fileID: 266203025}
     - target: {fileID: 8362166669889549795, guid: d65ff34115f2f0949a7432d789d5d676, type: 3}
       propertyPath: duracion
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8362166669889549795, guid: d65ff34115f2f0949a7432d789d5d676, type: 3}
       propertyPath: playerController
@@ -17459,7 +17459,7 @@ PrefabInstance:
       objectReference: {fileID: 266203025}
     - target: {fileID: 8362166669889549795, guid: d65ff34115f2f0949a7432d789d5d676, type: 3}
       propertyPath: duracion
-      value: 1.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8362166669889549795, guid: d65ff34115f2f0949a7432d789d5d676, type: 3}
       propertyPath: playerController
@@ -22079,7 +22079,7 @@ MonoBehaviour:
   puntoIntermedio: {fileID: 1431325541}
   puntoDestino: {fileID: 51250295}
   rotacionFinal: {x: -3.115, y: -165.617, z: -1.426}
-  duracion: 1
+  duracion: 0.7
   tiempoEspera: 5
   iniciarAutomaticamente: 0
   manager: {fileID: 1269913972}
@@ -24676,7 +24676,7 @@ MonoBehaviour:
   puntoIntermedio: {fileID: 2083218830}
   puntoDestino: {fileID: 252063124}
   rotacionFinal: {x: -2.82, y: -167.213, z: 3.857}
-  duracion: 1
+  duracion: 0.7
   tiempoEspera: 5
   iniciarAutomaticamente: 0
   manager: {fileID: 1269913972}
@@ -27685,7 +27685,7 @@ MonoBehaviour:
   puntoIntermedio: {fileID: 338463023}
   puntoDestino: {fileID: 1266697495}
   rotacionFinal: {x: 2.117, y: -165.007, z: -2.331}
-  duracion: 1
+  duracion: 0.7
   tiempoEspera: 5
   iniciarAutomaticamente: 0
   manager: {fileID: 1269913972}
@@ -36483,7 +36483,7 @@ Transform:
   m_GameObject: {fileID: 7219893594190782271}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.6999992, y: 0.09999895, z: -28.000002}
+  m_LocalPosition: {x: -0.4, y: 0.09999895, z: -29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -56399,7 +56399,7 @@ Transform:
   m_GameObject: {fileID: 1378704675335050428}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.1, y: -7.8, z: 6.6}
+  m_LocalPosition: {x: -7.8, y: -4.4, z: 8.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
