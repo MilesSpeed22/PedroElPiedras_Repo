@@ -1161,6 +1161,7 @@ GameObject:
   - component: {fileID: 51383006}
   - component: {fileID: 51383008}
   - component: {fileID: 51383007}
+  - component: {fileID: 51383009}
   m_Layer: 0
   m_Name: PosPlatforf14
   m_TagString: Untagged
@@ -1202,6 +1203,7 @@ MonoBehaviour:
   platformNum: 14
   platPosformNum: 14
   numInstanRef: 14
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!65 &51383008
 BoxCollider:
@@ -1224,6 +1226,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 21.56, y: 8.24, z: 21.63}
   m_Center: {x: -11.55, y: -4.21, z: -10.39}
+--- !u!114 &51383009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 51383005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1eb270a762313ca4fb4ec70695277fc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueoPlataformas
+  platforminvoque: {fileID: 51383007}
 --- !u!1001 &61188637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3860,6 +3875,9 @@ PrefabInstance:
       addedObject: {fileID: 231953971}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 231953981}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 231953977}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
       insertIndex: -1
@@ -3932,6 +3950,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 1
+--- !u!114 &231953981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231953970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8abed3d1a3b8aaa4c8951d8220f642d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueadorPiedra
+  rocaRompible: {fileID: 231953971}
+  bloqueoPlataformas: {fileID: 51383009}
 --- !u!4 &233877483 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 11bf271b4d78fe343a0a9d0bb7d40d5f, type: 3}
@@ -4121,6 +4153,7 @@ MonoBehaviour:
   platformNum: 11
   platPosformNum: 11
   numInstanRef: 11
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!65 &242523678
 BoxCollider:
@@ -4327,6 +4360,7 @@ MonoBehaviour:
   platformNum: 12
   platPosformNum: 12
   numInstanRef: 12
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!65 &251052919
 BoxCollider:
@@ -19174,7 +19208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3623212330503237705, guid: 2f474d7babe286541b026bea097667db, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3623212330503237705, guid: 2f474d7babe286541b026bea097667db, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -19419,6 +19453,7 @@ MonoBehaviour:
   platformNum: 8
   platPosformNum: 8
   numInstanRef: 8
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!65 &1325060782
 BoxCollider:
@@ -21659,6 +21694,7 @@ MonoBehaviour:
   platformNum: 9
   platPosformNum: 9
   numInstanRef: 9
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!65 &1550235127
 BoxCollider:
@@ -25166,6 +25202,7 @@ MonoBehaviour:
   platformNum: 13
   platPosformNum: 13
   numInstanRef: 13
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!65 &1743248761
 BoxCollider:
@@ -32005,6 +32042,7 @@ MonoBehaviour:
   platformNum: 10
   platPosformNum: 10
   numInstanRef: 10
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!65 &2127463096
 BoxCollider:
@@ -32665,6 +32703,7 @@ MonoBehaviour:
   platformNum: 7
   platPosformNum: 7
   numInstanRef: 7
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!1 &201247712966007653
 GameObject:
@@ -33776,6 +33815,7 @@ MonoBehaviour:
   platformNum: 6
   platPosformNum: 6
   numInstanRef: 6
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!4 &823734525354397140
 Transform:
@@ -34135,6 +34175,7 @@ MonoBehaviour:
   platformNum: 0
   platPosformNum: 0
   numInstanRef: 0
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!4 &923850206122217129 stripped
 Transform:
@@ -37352,15 +37393,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.7631397
+      value: 634.03687
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.452188
+      value: 213.65218
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.75
+      value: 897.55
       objectReference: {fileID: 0}
     - target: {fileID: 4857103576412944300, guid: 4e66331b7fab780498b7d68c9c64638d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -42235,6 +42276,7 @@ MonoBehaviour:
   platformNum: 4
   platPosformNum: 4
   numInstanRef: 4
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!4 &3956444771539712670
 Transform:
@@ -42477,15 +42519,15 @@ PrefabInstance:
       objectReference: {fileID: 153343174258961195}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.7631397
+      value: 634.03687
       objectReference: {fileID: 0}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.452188
+      value: 213.65218
       objectReference: {fileID: 0}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.75
+      value: 897.55
       objectReference: {fileID: 0}
     - target: {fileID: 7644933203615883335, guid: ece6231a5a34af24fae340c0e491a56e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -43962,15 +44004,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 638.8
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 205.2
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 900.3
       objectReference: {fileID: 0}
     - target: {fileID: 2689209326486801076, guid: 379de9fd09f6bb146a629e7696874999, type: 3}
       propertyPath: m_LocalRotation.w
@@ -45846,6 +45888,7 @@ MonoBehaviour:
   platformNum: 2
   platPosformNum: 2
   numInstanRef: 2
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!23 &4456408276262304562
 MeshRenderer:
@@ -47008,6 +47051,7 @@ MonoBehaviour:
   platformNum: 3
   platPosformNum: 3
   numInstanRef: 3
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!1001 &4894177994079038019
 PrefabInstance:
@@ -48177,6 +48221,7 @@ MonoBehaviour:
   platformNum: 5
   platPosformNum: 5
   numInstanRef: 5
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!1001 &5163375855952015136
 PrefabInstance:
@@ -48780,6 +48825,7 @@ MonoBehaviour:
   platformNum: 1
   platPosformNum: 1
   numInstanRef: 1
+  desbloqueado: 1
   orbeReferencia: {fileID: 0}
 --- !u!4 &5371767062910642905
 Transform:
