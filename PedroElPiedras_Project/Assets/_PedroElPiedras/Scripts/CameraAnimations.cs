@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -8,13 +9,18 @@ public class CameraAnimations : MonoBehaviour
 
     public CinemachineBasicMultiChannelPerlin noise;
     private Coroutine shakeCoroutine;
+    public CinemachineHardLookAt hardLookAt;
 
     float originalFOV;
+    private Vector3 originalLookOffset;
 
     private void Awake()
     {
         if (noise == null) return;
         noise.AmplitudeGain = 0f;
+        originalLookOffset = hardLookAt.LookAtOffset;
+
+        
     }
     void Start()
     {
@@ -70,5 +76,29 @@ public class CameraAnimations : MonoBehaviour
 
         noise.AmplitudeGain = 0f;
         shakeCoroutine = null;
+    }
+
+    public IEnumerator CameraOffset(Vector3 targetOffset, float duration)
+    {
+        Vector3 startOffset = hardLookAt.LookAtOffset;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+
+            hardLookAt.LookAtOffset = Vector3.Lerp(startOffset, targetOffset, t);
+
+            yield return null;
+        }
+
+        hardLookAt.LookAtOffset = targetOffset;
+    }
+
+    public Vector3 GetOriginalOffset()
+    {
+        return originalLookOffset;
     }
 }

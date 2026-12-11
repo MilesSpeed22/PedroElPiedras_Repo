@@ -274,7 +274,7 @@ public class PlayerController : MonoBehaviour
         if (Camera.main == null) return;
         if (isHanging || isClimbing) return;
         if (vidas.isDying == true) return;
-
+        
         Vector3 camForward = Camera.main.transform.forward;
         Vector3 camRight = Camera.main.transform.right;
 

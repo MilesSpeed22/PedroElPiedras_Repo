@@ -98,9 +98,10 @@ public class Vidas : MonoBehaviour
 
         rb.linearVelocity = Vector3.zero;
         rb.isKinematic = true;
-
-        StartCoroutine(cmCamera.Zoom(35f, 1f));
+        
         anim.SetTrigger("isDead");
+        StartCoroutine(cmCamera.Zoom(35f, 1f));
+        yield return StartCoroutine(cmCamera.CameraOffset(new Vector3(0f, -2f, 0f), 1f));
         yield return null;
 
         yield return new WaitUntil(() => anim.GetCurrentAnimatorStateInfo(0).IsName("AM_Death"));
@@ -110,10 +111,11 @@ public class Vidas : MonoBehaviour
         yield return StartCoroutine(FadeScreen(0f, 1f, 1f));
         transform.position = playerController.respawn[playerController.respawnNum].position;
         yield return StartCoroutine(cmCamera.ResetCamera());
+        yield return StartCoroutine(cmCamera.CameraOffset(cmCamera.GetOriginalOffset(), 1f));
         anim.SetTrigger("isIdle");
         yield return StartCoroutine(FadeScreen(1f, 0f, 1f));
 
-
+        rb.gameObject.SetActive(true);
         rb.isKinematic = false;
         isDying = false;
     }

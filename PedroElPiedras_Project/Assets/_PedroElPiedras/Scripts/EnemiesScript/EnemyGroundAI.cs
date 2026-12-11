@@ -10,6 +10,7 @@ public class EnemyGroundAI : MonoBehaviour
     private Transform player;
     private bool follow = false;
     private bool attack = false;
+    Vidas vidas;
  
 
 
@@ -50,6 +51,7 @@ public class EnemyGroundAI : MonoBehaviour
         {
             agent.SetDestination(spawnEnemy.position);
         }
+
         
     }
  
