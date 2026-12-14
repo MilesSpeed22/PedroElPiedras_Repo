@@ -51742,6 +51742,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5053270533248018605}
     m_Modifications:
+    - target: {fileID: 3432436945567911116, guid: 624aaa69676d5ca43bb41ea672c5e76e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3432436945567911116, guid: 624aaa69676d5ca43bb41ea672c5e76e, type: 3}
+      propertyPath: m_TagString
+      value: Ground
+      objectReference: {fileID: 0}
     - target: {fileID: 3557535080089999130, guid: 624aaa69676d5ca43bb41ea672c5e76e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.471234
@@ -51785,6 +51793,10 @@ PrefabInstance:
     - target: {fileID: 4185312873023606176, guid: 624aaa69676d5ca43bb41ea672c5e76e, type: 3}
       propertyPath: m_Name
       value: SM_PlataformaGrande
+      objectReference: {fileID: 0}
+    - target: {fileID: 4185312873023606176, guid: 624aaa69676d5ca43bb41ea672c5e76e, type: 3}
+      propertyPath: m_TagString
+      value: Ground
       objectReference: {fileID: 0}
     - target: {fileID: 4185312873023606176, guid: 624aaa69676d5ca43bb41ea672c5e76e, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -54674,6 +54686,14 @@ PrefabInstance:
     - target: {fileID: 7519695442006819254, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7847588599463054858, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -2.3999634
+      objectReference: {fileID: 0}
+    - target: {fileID: 8097965413022147987, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1.5000153
       objectReference: {fileID: 0}
     - target: {fileID: 8883123355341597326, guid: 32ab0f8156ac81c40bc80ce7ff25cbd4, type: 3}
       propertyPath: m_Color.a
