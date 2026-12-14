@@ -604,6 +604,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVidas
   vidas: 5
   targetPlayer: {fileID: 4476680452370249989}
+  playerController: {fileID: 0}
 --- !u!135 &1951587671738631663
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -623,7 +624,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 50
+  m_Radius: 40
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!195 &1175541090553173650
 NavMeshAgent:
