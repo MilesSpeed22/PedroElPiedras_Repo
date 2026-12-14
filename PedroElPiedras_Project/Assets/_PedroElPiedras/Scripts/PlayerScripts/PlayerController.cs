@@ -486,7 +486,7 @@ public class PlayerController : MonoBehaviour
             vidas.ActualizarBarraVida();
         }
     }
-    private void ActualizarObjetivos()
+    public void ActualizarObjetivos()
     {
         if (enemies.Count == 0)
         {

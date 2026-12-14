@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 6823074659026207964}
   - component: {fileID: 6031392091888466376}
   - component: {fileID: 4576512254383548013}
-  m_Layer: 0
-  m_Name: BaseRespawn (1)
+  m_Layer: 6
+  m_Name: RefRespawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1488755867985228538}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.04, z: 0}
+  m_LocalPosition: {x: 1.544, y: 0.12, z: -1.875}
   m_LocalScale: {x: 0.75479, y: 1, z: 0.72648}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -100,7 +100,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1130828564469061062}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RespawnPoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 8075716790886428002}
   - component: {fileID: 6584983383599524252}
   - component: {fileID: 4762177766926108719}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -260,7 +260,7 @@ GameObject:
   - component: {fileID: 4800332010447268154}
   - component: {fileID: 7372752938979754508}
   - component: {fileID: 8868218323962918773}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: VFXG_Checkpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -378,7 +378,7 @@ GameObject:
   - component: {fileID: 2569396285582265580}
   - component: {fileID: 6939595410162186700}
   - component: {fileID: 7660296216406677211}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Respawn00
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -416,7 +416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a07a2154a67b7e4db090912689d9182, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Respawn
-  numRespawn: 0
+  numRespawn: 1
   rend: {fileID: 5874722422540304522}
   lerpTime: 1.5
   emissiveMat: {fileID: 2100000, guid: b4b27744a4f562b459305eab843d455d, type: 2}
@@ -444,8 +444,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9.190994, y: 2.3199558, z: 12.018363}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 33.07756, y: 7.5385704, z: 53.155445}
+  m_Center: {x: 11.943283, y: -0.64110374, z: 20.56854}
 --- !u!1001 &2053066957791269984
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -454,6 +454,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2569396285582265580}
     m_Modifications:
+    - target: {fileID: -9172770135097057096, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -494,9 +498,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6276720158095130279, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4528522745709538288, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -2543892048972589042, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1640889393446392569, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -996445620377103397, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
       propertyPath: m_Name
       value: SK_Checkpoint
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2709861323393642471, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439274096168022046, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 9131247374277668179, guid: e0c960e14362ad5449f8caaf3b120c91, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
