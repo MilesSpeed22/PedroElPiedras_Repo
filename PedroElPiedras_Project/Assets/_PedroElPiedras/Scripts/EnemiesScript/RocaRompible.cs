@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RocaRompible : MonoBehaviour
 {
-    [SerializeField] private float vidas = 1f;
+    [SerializeField] public float vidas = 1f;
     public GameObject invocacionAlDestruir;
 
     void Update()

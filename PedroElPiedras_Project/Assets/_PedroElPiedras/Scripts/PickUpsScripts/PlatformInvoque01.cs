@@ -10,36 +10,40 @@ public class PlatformInvoque01 : MonoBehaviour
     [SerializeField] private int platPosformNum;
     [SerializeField] private int numInstanRef;
 
+    [SerializeField] public bool desbloqueado = true;
     //vfx
     public VisualEffect orbeReferencia;
 
     private void OnTriggerStay(Collider other)
     {
-        if (!other.CompareTag("Player"))
-            return;
-
-        if (platformManager == null)
-            return;
-
-        platformManager.platformNum = platformNum;
-        platformManager.platPosformNum = platPosformNum;
-        platformManager.numInstanRef = numInstanRef;
-
-        if (platformManager.instanRef != null &&
-            numInstanRef >= 0 &&
-            numInstanRef < platformManager.instanRef.Length &&
-            platformManager.instanRef[numInstanRef] != null)
+        if (desbloqueado)
         {
-            if(other.GetComponent<PlayerController>().platformUnlock == true)
-            {
-                platformManager.instanRef[numInstanRef].SetActive(true);
-                orbeReferencia = platformManager.instanRef[numInstanRef].GetComponent<VisualEffect>();
-            
-            }
-            
-        }
+            if (!other.CompareTag("Player"))
+                return;
 
-        platformManager.canInvoke = true;
+            if (platformManager == null)
+                return;
+
+            platformManager.platformNum = platformNum;
+            platformManager.platPosformNum = platPosformNum;
+            platformManager.numInstanRef = numInstanRef;
+
+            if (platformManager.instanRef != null &&
+                numInstanRef >= 0 &&
+                numInstanRef < platformManager.instanRef.Length &&
+                platformManager.instanRef[numInstanRef] != null)
+            {
+                if (other.GetComponent<PlayerController>().platformUnlock == true)
+                {
+                    platformManager.instanRef[numInstanRef].SetActive(true);
+                    orbeReferencia = platformManager.instanRef[numInstanRef].GetComponent<VisualEffect>();
+
+                }
+
+            }
+
+            platformManager.canInvoke = true;
+        } 
     }
 
     private void OnTriggerExit(Collider other)
