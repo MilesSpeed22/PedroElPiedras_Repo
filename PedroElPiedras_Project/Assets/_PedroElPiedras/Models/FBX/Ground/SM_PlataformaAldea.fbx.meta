@@ -7,13 +7,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: M_Rocas
-    second: {fileID: 2100000, guid: d33a88100fd861a458fd2f0c5eede01c, type: 2}
+      name: Hoja.003
+    second: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: M_Superficie
-    second: {fileID: 2100000, guid: ed3f2f42007ade742a1408473da61e50, type: 2}
+      name: M_Piedra01.004
+    second: {fileID: 2100000, guid: a4a7643fe90455c499835520eecfba8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra02.004
+    second: {fileID: -646322726781980931, guid: ecf3acc08faed4a44b5e0ed9740a9628, type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Piedra03.004
+    second: {fileID: -6151141531948822947, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -56,7 +66,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
