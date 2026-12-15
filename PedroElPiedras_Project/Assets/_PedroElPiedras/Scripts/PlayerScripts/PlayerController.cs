@@ -549,37 +549,51 @@ public class PlayerController : MonoBehaviour
 
     private void CheckForLedge()
     {
+        Debug.Log("Checkin for ledge");
         if (!canGrabLedge || isGrounded || isHanging || isClimbing) return;
 
         if (rb.linearVelocity.y > 0f) return;
 
         Vector3 wallOrigin = transform.position + Vector3.up * chestHeight;
 
-        if (Physics.Raycast(wallOrigin, transform.forward, out RaycastHit wallHit, wallCheckDistance, ledgeLayer))
-        {
-            Vector3 topOrigin = wallHit.point - wallHit.normal * topProbeForward + Vector3.up * ledgeCheckDistance;
+        int rayCount = 24;
 
-            if (Physics.Raycast(topOrigin, Vector3.down, out RaycastHit topHit, ledgeCheckDistance + 0.5f, ledgeLayer))
+        for (int i = 0; i < rayCount; i++)
+        {
+            float angle = i * (360f / rayCount);
+
+            Vector3 direction = Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
+
+            if (Physics.Raycast(wallOrigin, direction, out RaycastHit wallHit, wallCheckDistance, ledgeLayer))
             {
 
-                if (topHit.point.y <= transform.position.y + 0.3f)
+                Debug.Log("wall detected");
+                Vector3 topOrigin = wallHit.point - wallHit.normal * topProbeForward + Vector3.up * ledgeCheckDistance;
+
+                if (Physics.Raycast(topOrigin, Vector3.down, out RaycastHit topHit, ledgeCheckDistance + 0.5f, ledgeLayer))
                 {
+                    Debug.Log("top detected");
+                    if (topHit.point.y <= transform.position.y + 0.3f) continue;
+
+                    if (Vector3.Angle(topHit.normal, Vector3.up) > 30f) continue;
+
+                    float safeOffset = playerCollider.radius + 0.05f;
+
+                    ledgeNormal = wallHit.normal;
+
+                    hangPosition = topHit.point + wallHit.normal * safeOffset + Vector3.down * hangDrop;
+
+                    climbPosition = topHit.point - wallHit.normal * 0.6f + Vector3.up * 0.1f;
+
+                    Debug.Log("grabbin ledge");
+
+                    GrabLedge();
+
                     return;
                 }
-
-                if (Vector3.Angle(topHit.normal, Vector3.up) > 30f) return;
-
-                float safeOffset = playerCollider.radius + 0.05f;
-
-                ledgeNormal = wallHit.normal;
-
-                hangPosition = topHit.point + wallHit.normal * safeOffset + Vector3.down * hangDrop;
-
-                climbPosition = topHit.point - wallHit.normal * 0.6f + Vector3.up * 0.1f;
-
-                GrabLedge();
+                else Debug.Log("not detected");
             }
-        }
+        }             
     }
 
     private void GrabLedge()
