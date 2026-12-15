@@ -155,9 +155,8 @@ public class Vidas : MonoBehaviour
     }
     IEnumerator FadeCamera()
     {
-        yield return new WaitForSeconds(0.5f);
-        yield return StartCoroutine(FadeScreen(0f, 1f, 1f));
-        //yield return StartCoroutine(cmCamera.ResetCamera());
+        yield return StartCoroutine(FadeScreen(0f, 1f, 0.2f));
+        yield return new WaitForSeconds(0.2f);
         yield return StartCoroutine(FadeScreen(1f, 0f, 1f));
     }
     public void BarraVidaUIGestion()

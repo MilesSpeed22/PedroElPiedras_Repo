@@ -22,10 +22,12 @@ public class waypoints : MonoBehaviour
         {
             Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
 
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, speed * Time.deltaTime);            
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);            
+            
+            transform.position = Vector3.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
         }
 
-        if (Vector3.Distance(transform.position, target.position) < 0.05f)
+        if (Vector3.Distance(transform.position, target.position) < 0.3f)
         {
             currentPoint++;
 
