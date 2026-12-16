@@ -7,7 +7,7 @@ public class DisparoUnlock : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            if (other.GetComponent<PlayerController>().Estrellas >= 16)
+            if (other.GetComponent<PlayerController>().Estrellas >= 12)
             {
                 other.GetComponent<PlayerController>().disparoUnlock = true;
                 other.GetComponent<PlayerController>().bulletPossObject.SetActive(true);
