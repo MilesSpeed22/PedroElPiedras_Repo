@@ -4,47 +4,46 @@ using UnityEngine;
 
 public class MeteorSpawner : MonoBehaviour
 {
-    [Header("MeteorSettings")]
-    public GameObject meteorPrefab;
-    public LayerMask groundLayer;
+    [SerializeField] BoxCollider spawnArea;
+    [SerializeField] GameObject meteorPrefab;
 
-    public float spawnInterval = 3f;
-    public float spawnRadius = 30f;
-    public float spawnHeight = 25f;
-    public float meteorHeight = 20f;
+    [SerializeField] float spawnHeight = 20f;
+    [SerializeField] float minSpawnTime = 1f;
+    [SerializeField] float maxSpawnTime = 4f;
+
+    float timer;
+    float nextSpawn;
 
     void Start()
     {
-        StartCoroutine(SpawnMeteors());
+        SetNextSpawn();
     }
 
-    IEnumerator SpawnMeteors()
+    private void Update()
     {
-        while (true)
+        timer += Time.deltaTime;
+
+        if (timer >= nextSpawn)
         {
             SpawnMeteor();
-
-            yield return new WaitForSeconds(spawnInterval);
+            timer = 0f;
+            SetNextSpawn();
         }
+    }
+
+    void SetNextSpawn()
+    {
+        nextSpawn = Random.Range(minSpawnTime, maxSpawnTime);
     }
 
     void SpawnMeteor()
     {
-        for (int i = 0; i < 10; i++)
-        {
-            float randomX = Random.Range(-spawnRadius, spawnRadius);
-            float randomZ = Random.Range(-spawnRadius, spawnRadius);
+        Bounds bounds = spawnArea.bounds;
 
-            Vector3 rayOrigin = transform.position + new Vector3(randomX, spawnHeight, randomZ);
+        Vector3 randomPosition = new Vector3(Random.Range
+            (bounds.min.x, bounds.max.x), Random.Range(bounds.min.y, bounds.max.y), 
+            Random.Range(bounds.min.z, bounds.max.z));
 
-            if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, spawnHeight * 2f, groundLayer))
-            {
-                Vector3 spawnPosition = hit.point + Vector3.up * meteorHeight;
-
-                Instantiate(meteorPrefab, spawnPosition, Quaternion.identity);
-
-                return;
-            }
-        }
+        Instantiate(meteorPrefab, randomPosition, Quaternion.identity);
     }
 }

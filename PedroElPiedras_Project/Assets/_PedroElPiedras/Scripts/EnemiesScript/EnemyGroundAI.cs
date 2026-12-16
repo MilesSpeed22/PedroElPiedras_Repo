@@ -6,13 +6,25 @@ public class EnemyGroundAI : MonoBehaviour
 {
     public NavMeshAgent agent;
     public Animator anim;
+    Rigidbody rb;
     private Transform player;
     private bool follow = false;
-    bool canAttack;
+    private bool attack = false;
+    Vidas vidas;
+ 
+
+
+    public GameObject attackCol;
+
+    public Transform spawnEnemy;
+
+    public GameObject target2;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -20,17 +32,34 @@ public class EnemyGroundAI : MonoBehaviour
     {
         if (follow)
         {
-            agent.SetDestination(player.position);
+            if (!attack)
+            {
+                
+                agent.SetDestination(player.position);
+                StartCoroutine(ColCC());
+            }
+            else
+            {
+                agent.SetDestination(target2.transform.position);
+                attackCol.SetActive(true);
+            }
+            
+            anim.SetBool("Walk", true);
+          
         }
+        else 
+        {
+            agent.SetDestination(spawnEnemy.position);
+        }
+
         
     }
-
-    private void OnTriggerEnter(Collider other)
+ 
+    private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             follow = true;
-            Attack();
         }
     }
 
@@ -40,27 +69,41 @@ public class EnemyGroundAI : MonoBehaviour
         {
             follow = false;
             agent.ResetPath();
+           
+            rb.linearVelocity = Vector3.zero;
         }
     }
 
     public void Attack()
-    {
-      
-        
-        anim.SetBool("Attack", true);
-        StartCoroutine(IDLE());
-       
+    { 
+        attack = true;
+        agent.speed = 90f;
     }
 
-    IEnumerator IDLE()
+    public void ResetAttack()
     {
-        yield return new WaitForSeconds(1);
-        anim.SetBool("Attack", false);
+        attack = false;
+        agent.speed = 8f;
+        agent.ResetPath();
+
+    }
+
+    public void Walk()
+    {
+        
+        StartCoroutine(CanAttackCC());
+        
     }
     IEnumerator CanAttackCC()
     {
-        canAttack = true;
-        yield return new WaitForSeconds(1);
-        canAttack = false;
+        yield return new WaitForSeconds(2f);
+        anim.SetBool("Walk", false);
+        anim.SetTrigger("Attack");
+    }
+
+   IEnumerator ColCC()
+    {
+        yield return new WaitForSeconds(0.5f);
+        attackCol.SetActive(false);
     }
 }

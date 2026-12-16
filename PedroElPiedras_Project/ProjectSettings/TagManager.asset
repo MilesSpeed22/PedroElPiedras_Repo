@@ -7,6 +7,10 @@ TagManager:
   - Ground
   - Enemy
   - Dead
+  - Bullet
+  - Detector
+  - Shield
+  - Rocks
   layers:
   - Default
   - TransparentFX
@@ -18,8 +22,8 @@ TagManager:
   - Enemy
   - WallLayer
   - GroundOccluder
-  - 
-  - 
+  - Ledge
+  - Detector
   - 
   - 
   - 

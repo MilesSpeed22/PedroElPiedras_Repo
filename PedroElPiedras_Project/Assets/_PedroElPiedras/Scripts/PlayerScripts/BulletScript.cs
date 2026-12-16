@@ -5,25 +5,52 @@ public class BulletScript : MonoBehaviour
     GameObject player;
     PlayerController playerController;
 
-    public float speed = 10f;
+    public float speed = 20f;
+
+    GameObject enemyTarget;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         player = GameObject.FindWithTag("Player");
         playerController = player.GetComponent<PlayerController>();
+        enemyTarget = playerController.enemyTarget;
     }
 
     // Update is called once per frame
     void Update()
     {
-        transform.position = Vector3.MoveTowards(transform.position, playerController.enemyTarget.transform.position, speed * Time.deltaTime);
+        if(!enemyTarget)
+        {
+            Destroy(gameObject);
+            
+        }
+        else
+        {
+            transform.position = Vector3.MoveTowards(transform.position, enemyTarget.transform.position, speed * Time.deltaTime);
+        }
+        
     }
 
-    private void OnTriggerEnter(Collider other)
+
+    private void OnCollisionEnter(Collision collision)
     {
-        if (other.CompareTag("Enemy"))
+        Debug.Log(collision.gameObject.tag);
+
+        if (collision.gameObject.CompareTag("Player")) return;
+
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-          Destroy(gameObject);
+            collision.gameObject.GetComponent<EnemyVidas>().Damage();
         }
+        if (collision.gameObject.CompareTag("Rocks"))
+        {
+            collision.gameObject.GetComponent<RocaRompible>().Damage();
+        }
+
+        if (collision.gameObject.CompareTag("Shield"))
+        {
+            Debug.Log("shield");
+        }
+        Destroy(gameObject);
     }
 }

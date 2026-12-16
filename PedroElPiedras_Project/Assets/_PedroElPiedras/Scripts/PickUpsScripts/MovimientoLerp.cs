@@ -2,6 +2,7 @@
 
 using UnityEngine;
 using System.Collections;
+using UnityEngine.VFX;
 
 public class MovimientoLerp : MonoBehaviour
 {
@@ -28,6 +29,14 @@ public class MovimientoLerp : MonoBehaviour
 
     public AudioPlataforma audioManager;
 
+    [Header("OrbeReferencia")]
+    VisualEffect orb;
+    [SerializeField] float orbActivatedSize = 0.5f;
+    float initialOrbSize;
+    [SerializeField] PlatformManager platformManager;
+    [SerializeField] float tiempoOrbe;
+
+
     // Impide reutilizar esta plataforma.
     [SerializeField] private bool yaActivada = false;
 
@@ -35,6 +44,8 @@ public class MovimientoLerp : MonoBehaviour
 
     private void Start()
     {
+        tiempoOrbe = duracion * 2 + tiempoEspera;
+
         rotacionInicial = transform.rotation;
 
         temblor = GetComponentsInChildren<TemblorPlataforma>();
@@ -79,6 +90,15 @@ public class MovimientoLerp : MonoBehaviour
 
     private IEnumerator CicloMovimiento()
     {
+        orb = platformManager.instanRef[platformManager.numInstanRef].GetComponent<VisualEffect>();
+        if (orb != null)
+        {
+            initialOrbSize = orb.GetFloat("Size");
+            orb.SetFloat("Size", orbActivatedSize);
+           
+        }
+        StartCoroutine(TiempoOrbe());
+
         rotacionInicial = transform.rotation;
 
         Quaternion destinoRotacion =
@@ -114,13 +134,23 @@ public class MovimientoLerp : MonoBehaviour
                 rotacionInicial
             )
         );
-        
-        // La plataforma ya ha regresado: puede activarse otra vez.
+
         yaActivada = false;
         canMove = true;
 
     }
 
+    IEnumerator TiempoOrbe()
+    {
+        yield return new WaitForSeconds(tiempoOrbe);
+        if (orb != null)
+        {
+            orb.SetFloat("Size", initialOrbSize);
+        }
+        orb = null;
+     
+
+    }
     private IEnumerator MoverEntrePuntos(
         Vector3 A,
         Vector3 B,
