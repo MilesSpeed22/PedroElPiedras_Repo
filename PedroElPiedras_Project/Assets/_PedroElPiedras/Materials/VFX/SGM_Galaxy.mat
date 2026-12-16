@@ -46,7 +46,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _FresnelPower: 6
+    - _FresnelPower: 5.34
     - _NoisePower: 1.79
     - _NoiseScale: 17.2
     - _QueueControl: 0
@@ -55,7 +55,7 @@ Material:
     - _FresnelColor: {r: 0, g: 0.13725495, b: 1, a: 1}
     - _GalaxyColor: {r: 1, g: 1, b: 1, a: 1}
     - _NoiseSpeed: {r: 0.2, g: 0.1, b: 0, a: 0}
-    - _StarsColor: {r: 2.828427, g: 2.681669, b: 2.681669, a: 1}
+    - _StarsColor: {r: 0, g: 0.24861261, b: 0.6037736, a: 1}
     - _StarsOffset: {r: 0.5, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
