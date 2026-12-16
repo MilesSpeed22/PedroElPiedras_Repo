@@ -22,6 +22,7 @@ public class Vidas : MonoBehaviour
     Animator anim;
     public bool isDying = false;
     [SerializeField] Rigidbody rb;
+    [SerializeField] CapsuleCollider capsuleCollider;
     
 
     public GameObject[] healPickUps;
@@ -98,6 +99,8 @@ public class Vidas : MonoBehaviour
 
         rb.linearVelocity = Vector3.zero;
         rb.isKinematic = true;
+        rb.useGravity = false;
+        capsuleCollider.enabled = false;
         
         anim.SetTrigger("isDead");
         StartCoroutine(cmCamera.Zoom(35f, 1f));
@@ -117,6 +120,8 @@ public class Vidas : MonoBehaviour
 
         rb.gameObject.SetActive(true);
         rb.isKinematic = false;
+        rb.useGravity = true;
+        capsuleCollider.enabled = true;
         isDying = false;
     }
     
