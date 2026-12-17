@@ -6,7 +6,7 @@ using UnityEngine.VFX;
 
 public class EnemyVidas : MonoBehaviour
 {
-    [SerializeField] private float vidas = 3f;
+    [SerializeField] public float vidas = 3f;
    
     public PlayerController playerController;
     [SerializeField] VisualEffect deathEffect;

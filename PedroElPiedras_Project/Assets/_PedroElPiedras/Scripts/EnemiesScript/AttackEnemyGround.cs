@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AttackEnemyGround : MonoBehaviour
 {
-    public float fuerzaEmpuje = 80f;
+    public float fuerzaEmpuje = 0f;
     public Vidas vidas;
     public PlayerController playerController;
     public GameObject player;

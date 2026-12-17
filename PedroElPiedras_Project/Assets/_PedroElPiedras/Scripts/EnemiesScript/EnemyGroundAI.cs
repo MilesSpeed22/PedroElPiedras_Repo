@@ -41,7 +41,7 @@ public class EnemyGroundAI : MonoBehaviour
             else
             {
                 agent.SetDestination(target2.transform.position);
-                attackCol.SetActive(true);
+                //attackCol.SetActive(true);
             }
             
             anim.SetBool("Walk", true);
@@ -77,7 +77,8 @@ public class EnemyGroundAI : MonoBehaviour
     public void Attack()
     { 
         attack = true;
-        agent.speed = 90f;
+        agent.speed = 70f;
+        attackCol.SetActive(true);
     }
 
     public void ResetAttack()
