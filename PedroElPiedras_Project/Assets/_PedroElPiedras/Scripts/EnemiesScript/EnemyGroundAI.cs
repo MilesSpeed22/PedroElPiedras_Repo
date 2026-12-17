@@ -77,7 +77,7 @@ public class EnemyGroundAI : MonoBehaviour
     public void Attack()
     { 
         attack = true;
-        agent.speed = 70f;
+        agent.speed = 40f;
         attackCol.SetActive(true);
     }
 

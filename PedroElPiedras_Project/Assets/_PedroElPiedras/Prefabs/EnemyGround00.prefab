@@ -217,7 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f25d85ac37b3ee48afd2739d9c49360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackEnemyGround
-  fuerzaEmpuje: 60
+  fuerzaEmpuje: 30
   vidas: {fileID: 0}
   playerController: {fileID: 0}
   player: {fileID: 0}
@@ -1298,7 +1298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ac93af26f6e4974fa3e7fc9468d4693, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVidas
-  vidas: 5
+  vidas: 3
   playerController: {fileID: 0}
   deathEffect: {fileID: 4231324976727839631}
   anim: {fileID: 3891957423669964921}
