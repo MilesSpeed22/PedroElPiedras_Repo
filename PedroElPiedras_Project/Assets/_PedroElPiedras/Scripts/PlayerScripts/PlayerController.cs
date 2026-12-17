@@ -490,7 +490,7 @@ public class PlayerController : MonoBehaviour
     {
         if (enemies.Count == 0)
         {
-            enemyTarget.GetComponent<EnemyVidas>().TargetDesactivate();
+            enemyTarget.GetComponent<TargetPlayer>().TargetDesactivate();
             enemyTarget = null;
             
             return;
@@ -513,10 +513,10 @@ public class PlayerController : MonoBehaviour
         }
         if (enemyTarget)
         {
-            enemyTarget.GetComponent<EnemyVidas>().TargetDesactivate();
+            enemyTarget.GetComponent<TargetPlayer>().TargetDesactivate();
         }
         enemyTarget = enemigoMasCercano;
-        enemyTarget.GetComponent<EnemyVidas>().TargetActivate();
+        enemyTarget.GetComponent<TargetPlayer>().TargetActivate();
     }
     IEnumerator DisparoCC()
     {

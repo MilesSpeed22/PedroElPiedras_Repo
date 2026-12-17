@@ -226,7 +226,7 @@ PrefabInstance:
       addedObject: {fileID: 1159549760990107690}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 326884141839709390}
+      addedObject: {fileID: 5800372999528856236}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 705201834774334798}
@@ -256,7 +256,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RocaRompible
   vidas: 1
   invocacionAlDestruir: {fileID: 0}
---- !u!114 &326884141839709390
+  lleno: 0
+--- !u!114 &5800372999528856236
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -265,12 +266,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3463396619685907997}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ac93af26f6e4974fa3e7fc9468d4693, type: 3}
+  m_Script: {fileID: 11500000, guid: 842ef36f9d7e6144ab8c80e48a2ccb0c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyVidas
-  vidas: 1
+  m_EditorClassIdentifier: Assembly-CSharp::TargetPlayer
   targetPlayer: {fileID: 2288386608117888128}
-  playerController: {fileID: 0}
 --- !u!114 &705201834774334798
 MonoBehaviour:
   m_ObjectHideFlags: 0

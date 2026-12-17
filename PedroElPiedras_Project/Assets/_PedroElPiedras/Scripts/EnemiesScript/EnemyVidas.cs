@@ -7,7 +7,7 @@ using UnityEngine.VFX;
 public class EnemyVidas : MonoBehaviour
 {
     [SerializeField] private float vidas = 3f;
-    public GameObject targetPlayer;
+   
     public PlayerController playerController;
     [SerializeField] VisualEffect deathEffect;
     [SerializeField] Animator anim;
@@ -42,14 +42,7 @@ public class EnemyVidas : MonoBehaviour
         StartCoroutine(DamageCoroutine());
         StartCoroutine(EnemyBlink());
     }
-    public void TargetActivate()
-    {
-        targetPlayer.SetActive(true);
-    }
-    public void TargetDesactivate()
-    {
-        targetPlayer.SetActive(false);
-    }
+   
 
     IEnumerator DamageCoroutine()
     {
