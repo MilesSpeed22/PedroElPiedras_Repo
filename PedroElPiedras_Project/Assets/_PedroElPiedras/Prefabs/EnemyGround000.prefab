@@ -67,7 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f25d85ac37b3ee48afd2739d9c49360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackEnemyGround
-  fuerzaEmpuje: 50
+  fuerzaEmpuje: 60
   vidas: {fileID: 0}
   playerController: {fileID: 0}
   player: {fileID: 0}
@@ -504,7 +504,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3110470684883386643
 Transform:
   m_ObjectHideFlags: 0
@@ -604,6 +604,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVidas
   vidas: 5
   targetPlayer: {fileID: 4476680452370249989}
+  playerController: {fileID: 0}
+  deathEffect: {fileID: 0}
+  anim: {fileID: 0}
+  dead: 0
+  enemyModel: {fileID: 0}
 --- !u!135 &1951587671738631663
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -623,7 +628,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 50
+  m_Radius: 20
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!195 &1175541090553173650
 NavMeshAgent:
