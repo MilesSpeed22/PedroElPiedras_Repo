@@ -143,7 +143,7 @@ Transform:
   m_GameObject: {fileID: 2288386608117888128}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -11.92}
+  m_LocalPosition: {x: -0, y: -0, z: -12.76}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -270,6 +270,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVidas
   vidas: 1
   targetPlayer: {fileID: 2288386608117888128}
+  playerController: {fileID: 0}
 --- !u!114 &705201834774334798
 MonoBehaviour:
   m_ObjectHideFlags: 0

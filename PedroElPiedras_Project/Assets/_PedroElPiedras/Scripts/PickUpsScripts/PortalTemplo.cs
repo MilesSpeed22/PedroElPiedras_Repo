@@ -9,7 +9,7 @@ public class PortalTemplo : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            if (collision.gameObject.GetComponent<PlayerController>().Estrellas >= 12)
+            if (collision.gameObject.GetComponent<PlayerController>().Estrellas >= 18)
             {
                 collision.gameObject.transform.position = poss1.position;
             }
