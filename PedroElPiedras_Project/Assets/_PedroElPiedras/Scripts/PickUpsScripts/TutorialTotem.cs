@@ -8,7 +8,7 @@ public class TutorialTotem : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            if (!yaActivado)
+            if (!yaActivado && other.GetComponent<PlayerController>().platformUnlock)
             {
                 other.GetComponent<PlayerController>().Tutorial(numTuto);
                 yaActivado = true;

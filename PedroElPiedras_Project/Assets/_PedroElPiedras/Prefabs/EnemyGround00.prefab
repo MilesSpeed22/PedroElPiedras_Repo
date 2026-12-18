@@ -1306,6 +1306,8 @@ MonoBehaviour:
   rb: {fileID: 921887860193790614}
   dead: 0
   damage: 0
+  Energia: {fileID: 548650641457276764, guid: c1c98a34a71cd4a45ab3e757530977f3, type: 3}
+  enemyPoss: {fileID: 2705316901558461973}
 --- !u!114 &148395281398772069
 MonoBehaviour:
   m_ObjectHideFlags: 0

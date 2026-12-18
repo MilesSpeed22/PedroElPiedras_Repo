@@ -19,6 +19,9 @@ public class EnemyVidas : MonoBehaviour
     public bool dead;
     public bool damage;
 
+    public GameObject Energia;
+    public Transform enemyPoss;
+
     private void Start()
     {
         anim = GetComponent<Animator>();
@@ -72,6 +75,7 @@ public class EnemyVidas : MonoBehaviour
 
     IEnumerator DeathCoroutine()
     {
+        Instantiate(Energia, enemyPoss.position, Quaternion.identity);
         anim.SetBool("Death", true);
         yield return new WaitForSeconds(0.5f);
         deathEffect.Play();

@@ -38,22 +38,23 @@ public class PruebaTotem : MonoBehaviour
         {
             case 0:
                 InvocarEnemigos(2);
-                InvocarEnergia(10);
+                //InvocarEnergia(10);
                 break;
 
             case 1:
                 InvocarEnemigos(2);
-                InvocarEnergia(10);
+                //InvocarEnergia(10);
                 break;
 
             case 2:
-                InvocarEnemigos(3);
-                InvocarEnergia(10);
+                InvocarEnemigos(2);
+                //InvocarEnergia(10);
                 break;
 
             case 3:
                 Estrella.SetActive(true);
                 plataformaSalida.SetActive(true);
+                orbeReferencia.SetActive(false);
                 Debug.Log("¡Todas las fases completadas!");
                 break;
         }
