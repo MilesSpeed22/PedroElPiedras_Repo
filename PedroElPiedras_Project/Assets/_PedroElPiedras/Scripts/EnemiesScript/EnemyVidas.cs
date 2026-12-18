@@ -6,8 +6,8 @@ using UnityEngine.VFX;
 
 public class EnemyVidas : MonoBehaviour
 {
-    [SerializeField] private float vidas = 3f;
-    public GameObject targetPlayer;
+    [SerializeField] public float vidas = 3f;
+   
     public PlayerController playerController;
     [SerializeField] VisualEffect deathEffect;
     [SerializeField] Animator anim;
@@ -18,6 +18,10 @@ public class EnemyVidas : MonoBehaviour
     [Header("debug")]
     public bool dead;
     public bool damage;
+
+    public GameObject Energia;
+    public Transform enemyPoss;
+    public bool muerto = false;
 
     private void Start()
     {
@@ -42,14 +46,7 @@ public class EnemyVidas : MonoBehaviour
         StartCoroutine(DamageCoroutine());
         StartCoroutine(EnemyBlink());
     }
-    public void TargetActivate()
-    {
-        targetPlayer.SetActive(true);
-    }
-    public void TargetDesactivate()
-    {
-        targetPlayer.SetActive(false);
-    }
+   
 
     IEnumerator DamageCoroutine()
     {
@@ -79,6 +76,12 @@ public class EnemyVidas : MonoBehaviour
 
     IEnumerator DeathCoroutine()
     {
+        if (!muerto)
+        {
+            Instantiate(Energia, enemyPoss.position, Quaternion.identity);
+            muerto = true;
+        }
+       
         anim.SetBool("Death", true);
         yield return new WaitForSeconds(0.5f);
         deathEffect.Play();

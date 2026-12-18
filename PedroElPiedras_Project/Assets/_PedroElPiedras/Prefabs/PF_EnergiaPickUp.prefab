@@ -126,6 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4902831feb76fa2439b97aaf9a406e8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnergiaPickUp
+  numEnergia: 1
 --- !u!1 &5616262024760235368
 GameObject:
   m_ObjectHideFlags: 0
