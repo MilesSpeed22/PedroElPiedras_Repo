@@ -3,7 +3,22 @@ guid: 78955911d9e8ed44c96e8bb3a8a294c0
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Bobby
+    second: {fileID: 2100000, guid: 2b1621b17ae62bc4c890f3e666d6911d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Cristales
+    second: {fileID: 2100000, guid: 378b5acf6c3964847b4589ba19b5f8c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Eyes
+    second: {fileID: 2100000, guid: ad818016b24a2cb42b716e3a37a43c55, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
