@@ -48,6 +48,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7192316610079284168, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
+    - target: {fileID: -5502430151763976053, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
+    - target: {fileID: -2768633471693968885, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
+    - target: {fileID: -2681383001634427372, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
+    - target: {fileID: -2411093776496985780, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
     - target: {fileID: 919132149155446097, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
       propertyPath: m_Name
       value: "SM_PlataformaPeque\xF1a"
@@ -68,6 +88,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Ground
       objectReference: {fileID: 0}
+    - target: {fileID: 1843640330371065284, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
+    - target: {fileID: 5146842595147887247, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
+    - target: {fileID: 5803430302143067962, guid: b21abc5495655634b9fceb797aaeee3d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4dd00c9f6ef682f409e3e892048d7109, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
