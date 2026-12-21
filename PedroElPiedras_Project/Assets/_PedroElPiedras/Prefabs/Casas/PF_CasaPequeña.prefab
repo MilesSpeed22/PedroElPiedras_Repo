@@ -236,42 +236,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6872628322542965376, guid: 4cbca16b455c1294c9f279c7904a735c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5400338918582927726}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4cbca16b455c1294c9f279c7904a735c, type: 3}
 --- !u!4 &621608201155228597 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4cbca16b455c1294c9f279c7904a735c, type: 3}
   m_PrefabInstance: {fileID: 1092927893579682910}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &5785620474496583390 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6872628322542965376, guid: 4cbca16b455c1294c9f279c7904a735c, type: 3}
-  m_PrefabInstance: {fileID: 1092927893579682910}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &5400338918582927726
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5785620474496583390}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 11.585843, y: 9.905776, z: 9.905774}
-  m_Center: {x: -0.0035521989, y: -0.0071320534, z: 4.4910016}
 --- !u!1001 &6298025882243090051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -367,6 +338,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 4cf57c2bb2876644c8d89781c4971e75, type: 3}
       propertyPath: m_Layer
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4cf57c2bb2876644c8d89781c4971e75, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4cf57c2bb2876644c8d89781c4971e75, type: 3}
       propertyPath: m_StaticEditorFlags
