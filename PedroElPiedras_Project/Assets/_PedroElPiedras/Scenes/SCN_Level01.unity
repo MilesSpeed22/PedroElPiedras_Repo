@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 1
-  m_FogColor: {r: 0.28235295, g: 0.2627451, b: 0.37254903, a: 1}
+  m_FogColor: {r: 0.33076873, g: 0.31038627, b: 0.4245283, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.002
   m_LinearFogStart: 5.8
   m_LinearFogEnd: 268.28
-  m_AmbientSkyColor: {r: 0.07903168, g: 0.29583478, b: 0.4528302, a: 1}
+  m_AmbientSkyColor: {r: 0.53626734, g: 0.7883587, b: 0.9716981, a: 1}
   m_AmbientEquatorColor: {r: 0, g: 0.016981134, b: 0.028301895, a: 1}
   m_AmbientGroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_AmbientIntensity: 2.43
   m_AmbientMode: 1
-  m_SubtractiveShadowColor: {r: 0.3075212, g: 0.2845319, b: 0.4339623, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 369b9ebe3a62b904dbc19bd332b44086, type: 2}
+  m_SubtractiveShadowColor: {r: 0.6792453, g: 0.6792453, b: 0.6792453, a: 1}
+  m_SkyboxMaterial: {fileID: 2100000, guid: ef3ba506c1f32584896116800183d684, type: 2}
   m_HaloStrength: 0.487
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -35608,6 +35608,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_ColumnaCircular (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 00db79bb905368f42aba99a2dfd95c27, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45700,6 +45704,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 00db79bb905368f42aba99a2dfd95c27, type: 3}
       propertyPath: m_Name
       value: SM_ColumnaCircular
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 00db79bb905368f42aba99a2dfd95c27, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
